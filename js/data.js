@@ -14,9 +14,9 @@ const DATA = {
     { title: 'Python Blockchain', sub: 'Personal project', text: 'Building it to learn and apply Python practically.' }
   ],
   expertise: [
-    { title: 'AI / ML', text: 'Python with NumPy, Pandas, Matplotlib and Seaborn.' },
-    { title: 'Web development', text: 'HTML, CSS, JavaScript and FastAPI.' },
-    { title: 'Programming', text: 'Python, C, Java and SQL.' }
+    { title: 'Full stack development', text: 'HTML, CSS, JavaScript and FastAPI.' },
+    { title: 'Core AI/ML', text: 'Python with NumPy, Pandas, Matplotlib and Seaborn.' },
+    { title: 'DSA', text: 'Data structures and algorithms.' }
   ],
   education: [
     { title: 'The National Institute of Engineering, Mysuru', sub: 'BE, 2nd year' },
