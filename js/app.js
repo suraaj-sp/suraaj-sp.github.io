@@ -16,10 +16,24 @@ function timeline(target, items) {
     $(target).append(d);
   });
 }
+const ICONS = {
+  Python: 'devicon-python-plain', C: 'devicon-c-plain', Java: 'devicon-java-plain',
+  JavaScript: 'devicon-javascript-plain', HTML: 'devicon-html5-plain', CSS: 'devicon-css3-plain',
+  FastAPI: 'devicon-fastapi-plain', NumPy: 'devicon-numpy-plain', Pandas: 'devicon-pandas-plain',
+  Matplotlib: 'devicon-matplotlib-plain', SQL: 'fa-solid fa-database', Seaborn: 'fa-solid fa-chart-line'
+};
 function chips(target, groups) {
   Object.entries(groups).forEach(([name, list]) => {
     const ul = el('ul', 'chips');
-    list.forEach(x => ul.append(el('li', '', x)));
+    list.forEach(x => {
+      const li = el('li', '', x);
+      if (ICONS[x]) {
+        const icon = el('i', ICONS[x]);
+        icon.setAttribute('aria-hidden', 'true');
+        li.prepend(icon);
+      }
+      ul.append(li);
+    });
     $(target).append(el('h3', '', name), ul);
   });
 }
