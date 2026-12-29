@@ -7,6 +7,7 @@
   <meta name="claude:search" content="A tabbed portfolio styled like a clean notebook page, with projects, skills, education and contact sections. It has a dark mode, project search and filters, and a message form.">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Caveat:wght@600&display=swap">
   <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -98,8 +99,10 @@
       <section id="contact" class="panel">
         <h2>Contact</h2>
         <p><span id="email">surajspz2001@gmail.com</span> <button type="button" id="copy">Copy email</button></p>
-        <p><a href="https://github.com/suraaj-sp" target="_blank" rel="noopener">GitHub</a> ·
-           <a href="https://linkedin.com/in/suraj-s-p-556bb23b7" target="_blank" rel="noopener">LinkedIn</a></p>
+        <div class="social">
+          <a href="https://github.com/suraaj-sp" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="https://linkedin.com/in/suraj-s-p-556bb23b7" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+        </div>
         <form id="form">
           <label for="name">Your name</label><input id="name" required>
           <label for="message">Message</label><textarea id="message" rows="5" required></textarea>
