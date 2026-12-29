@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No build step.
 Unzip, then open `index.html` in a browser.
 
 ## Edit
-- Projects, skills, education, courses: `js/data.js`
+- Projects, skills, education: `js/data.js`
 - Intro text and contact details: `index.html`
 - Colours: the variables at the top of `css/style.css`
 - Your photo: save it as `assets/photo.jpg`

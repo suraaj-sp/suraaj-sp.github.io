@@ -27,8 +27,5 @@ const DATA = {
     'Languages': ['Python', 'C', 'Java', 'JavaScript', 'SQL'],
     'Web': ['HTML', 'CSS', 'FastAPI'],
     'Data': ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn']
-  },
-  courses: {
-    'Subjects': ['Data Structures and Applications', 'Mathematics III', 'Data Analytics and Visualization', 'Java', 'DevOps']
   }
 };

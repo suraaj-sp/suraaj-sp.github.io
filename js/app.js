@@ -40,7 +40,6 @@ function chips(target, groups) {
 timeline('#experience-list', DATA.experience);
 timeline('#education-list', DATA.education);
 chips('#tool-list', DATA.tools);
-chips('#course-list', DATA.courses);
 DATA.expertise.forEach(i => {
   const a = el('article');
   a.append(el('h3', '', i.title), el('p', '', i.text));
@@ -187,8 +186,7 @@ function toast(message) {
 
 /* ---------- counts, taken from data.js ---------- */
 const toolCount = Object.values(DATA.tools).flat().length;
-[[DATA.projects.length, 'projects', 'projects'], [toolCount, 'tools', 'tools'],
- [DATA.courses.Subjects.length, 'subjects', 'learning']].forEach(([n, label, tab]) => {
+[[DATA.projects.length, 'projects', 'projects'], [toolCount, 'tools', 'tools']].forEach(([n, label, tab]) => {
   const b = el('button');
   b.type = 'button';
   b.append(el('strong', '', String(n)), el('span', '', label));
