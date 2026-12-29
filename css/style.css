@@ -31,7 +31,8 @@ h1 { font-size:clamp(1.8rem, 4vw, 2.7rem); line-height:1.25; }
 
 .split { display:grid; grid-template-columns:2fr 1fr; gap:40px; align-items:start; }
 .split p { margin-bottom:16px; }
-.signature { font-family:Caveat, cursive; font-size:2.6rem; transform:rotate(-4deg); width:max-content; }
+.signature { font-family:'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive; font-size:2.6rem; transform:rotate(-4deg); width:max-content; }
+.signature::after { content:''; display:block; width:115%; height:14px; margin:-4px 0 0 -4%; border-top:3px solid currentColor; border-radius:50%; }
 .avatar { text-align:center; }
 .avatar img { width:100%; max-width:220px; aspect-ratio:1; }
 .avatar img.photo { object-fit:cover; border-radius:50%; }

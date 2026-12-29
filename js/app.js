@@ -20,7 +20,8 @@ const ICONS = {
   Python: 'devicon-python-plain', C: 'devicon-c-plain', Java: 'devicon-java-plain',
   JavaScript: 'devicon-javascript-plain', HTML: 'devicon-html5-plain', CSS: 'devicon-css3-plain',
   FastAPI: 'devicon-fastapi-plain', Flask: 'devicon-flask-original', NumPy: 'devicon-numpy-plain', Pandas: 'devicon-pandas-plain',
-  Matplotlib: 'devicon-matplotlib-plain', SQL: 'fa-solid fa-database', Seaborn: 'fa-solid fa-chart-line'
+  Matplotlib: 'devicon-matplotlib-plain', SQL: 'fa-solid fa-database', Seaborn: 'fa-solid fa-chart-line',
+  Requests: 'fa-solid fa-globe', PyCryptodome: 'fa-solid fa-lock'
 };
 function chips(target, groups) {
   Object.entries(groups).forEach(([name, list]) => {

@@ -26,6 +26,7 @@ const DATA = {
   tools: {
     'Languages': ['Python', 'C', 'Java', 'JavaScript', 'SQL'],
     'Web': ['HTML', 'CSS', 'FastAPI', 'Flask'],
-    'Data': ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn']
+    'Data': ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn'],
+    'Used in PyChain': ['Requests', 'PyCryptodome']
   }
 };
