@@ -19,9 +19,9 @@ const DATA = {
     { title: 'DSA', text: 'Data structures and algorithms.' }
   ],
   education: [
-    { title: 'The National Institute of Engineering, Mysuru', sub: 'BE, 2nd year' },
-    { title: 'Learners Pre University', sub: 'Pre-university' },
-    { title: 'Sadvidya High School', sub: 'High school' }
+    { title: 'The National Institute of Engineering', sub: 'BE, 2nd year · Mysuru' },
+    { title: 'Learners Pre University', sub: 'Pre-university · Mysuru' },
+    { title: 'Sadvidya High School', sub: 'High school · Mysuru' }
   ],
   tools: {
     'Languages': ['Python', 'C', 'Java', 'JavaScript', 'SQL'],
