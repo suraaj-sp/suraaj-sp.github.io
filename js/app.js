@@ -122,7 +122,7 @@ function setTheme(dark) {
   $('#theme').textContent = dark ? 'Light mode' : 'Dark mode';
 }
 const saved = store.get('theme');
-setTheme(saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+setTheme(saved === 'dark'); // light unless the visitor chose dark
 $('#theme').onclick = () => {
   const dark = !document.body.classList.contains('dark');
   setTheme(dark);
