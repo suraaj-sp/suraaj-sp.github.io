@@ -116,3 +116,4 @@ dialog p { margin-bottom:12px; }
 .chips li { display:flex; align-items:center; gap:8px; }
 .chips li i { font-size:1.35rem; color:var(--accent); }
 #stack { margin-top:20px; }
+#contact p:has(#email) { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-bottom:18px; }
