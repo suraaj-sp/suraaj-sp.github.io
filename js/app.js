@@ -40,6 +40,7 @@ function chips(target, groups) {
 timeline('#experience-list', DATA.experience);
 timeline('#education-list', DATA.education);
 chips('#tool-list', DATA.tools);
+chips('#stack', { 'Tech stack': Object.values(DATA.tools).flat() });
 chips('#course-list', DATA.courses);
 DATA.expertise.forEach(i => {
   const a = el('article');

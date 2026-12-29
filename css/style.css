@@ -115,3 +115,4 @@ dialog p { margin-bottom:12px; }
 .social i { font-size:1.25rem; }
 .chips li { display:flex; align-items:center; gap:8px; }
 .chips li i { font-size:1.35rem; color:var(--accent); }
+#stack { margin-top:20px; }
