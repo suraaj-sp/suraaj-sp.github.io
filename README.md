@@ -1,10 +1,24 @@
-# Suraj S P - Portfolio
+# suraaj-sp.github.io
 
 **Live site:** https://suraaj-sp.github.io
 
-A portfolio that works as a tiny blockchain. Each section is a block hashed with SHA-256 in the browser.
-Edit the first block to break the chain, then mine it again. Plain HTML, CSS and JavaScript.
+Plain HTML, CSS and JavaScript. No build step.
 
-- Projects, focus, tools and education: `js/data.js`
-- Intro and contact details: `index.html`
+## Run
+Unzip, then open `index.html` in a browser.
+
+## Edit
+- Projects, skills, education: `js/data.js`
+- Intro text and contact details: `index.html`
 - Colours: the variables at the top of `css/style.css`
+- Your photo: save it as `assets/photo.jpg`
+- Project code links: fill in `link` in `js/data.js`
+
+## Features
+Tabs with shareable #links and arrow keys, dark mode, project search and filters,
+typing effect, message form (opens your email app), copy email, print to PDF,
+quick search (Ctrl+K), colour themes, project details, live GitHub repos (needs internet),
+responsive layout, scroll bar and back-to-top button.
+
+## Host free on GitHub Pages
+Push these files to a repository, then Settings > Pages > Deploy from a branch > main.

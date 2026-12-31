@@ -1,4 +1,5 @@
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -7,116 +8,112 @@ const el = (tag, cls, text) => {
 };
 
 /* ---------- content ---------- */
-DATA.projects.forEach(p => {
-  const d = el('article', 'project'), h = el('h3');
-  if (p.link) {
-    const a = el('a', '', p.name);
-    a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
-    h.append(a);
-  } else h.textContent = p.name;
-  d.append(h, el('p', '', p.text), el('p', 'tags', p.tags.join(', ')));
-  $('#project-list').append(d);
-});
-function pairs(target, items, detail) {
+function timeline(target, items) {
   items.forEach(i => {
-    const row = el('div');
-    row.append(el('dt', '', i.title), el('dd', '', i[detail]));
-    $(target).append(row);
+    const d = el('div', 'entry');
+    d.append(el('h3', '', i.title), el('p', 'muted', i.sub));
+    if (i.text) d.append(el('p', '', i.text));
+    $(target).append(d);
   });
 }
-pairs('#focus-list', DATA.expertise, 'text');
-pairs('#education-list', DATA.education, 'sub');
 const ICONS = {
   Python: 'devicon-python-plain', C: 'devicon-c-plain', Java: 'devicon-java-plain',
   JavaScript: 'devicon-javascript-plain', HTML: 'devicon-html5-plain', CSS: 'devicon-css3-plain',
-  FastAPI: 'devicon-fastapi-plain', Flask: 'devicon-flask-original', NumPy: 'devicon-numpy-plain',
-  Pandas: 'devicon-pandas-plain', Matplotlib: 'devicon-matplotlib-plain', SQL: 'fa-solid fa-database',
-  Seaborn: 'fa-solid fa-chart-line', Requests: 'fa-solid fa-globe', PyCryptodome: 'fa-solid fa-key'
+  FastAPI: 'devicon-fastapi-plain', Flask: 'devicon-flask-original', NumPy: 'devicon-numpy-plain', Pandas: 'devicon-pandas-plain',
+  Matplotlib: 'devicon-matplotlib-plain', SQL: 'fa-solid fa-database', Seaborn: 'fa-solid fa-chart-line',
+  Requests: 'fa-solid fa-globe', PyCryptodome: 'fa-solid fa-lock'
 };
-Object.entries(DATA.tools).forEach(([group, list]) => {
-  const ul = el('ul', 'tools');
-  list.forEach(name => {
-    const li = el('li', '', name), icon = el('i', ICONS[name] || 'fa-solid fa-code');
-    icon.setAttribute('aria-hidden', 'true');
-    li.prepend(icon);
-    ul.append(li);
+function chips(target, groups) {
+  Object.entries(groups).forEach(([name, list]) => {
+    const ul = el('ul', 'chips');
+    list.forEach(x => {
+      const li = el('li', '', x);
+      if (ICONS[x]) {
+        const icon = el('i', ICONS[x]);
+        icon.setAttribute('aria-hidden', 'true');
+        li.prepend(icon);
+      }
+      ul.append(li);
+    });
+    $(target).append(el('h3', '', name), ul);
   });
-  $('#tool-list').append(el('h3', '', group), ul);
+}
+timeline('#experience-list', DATA.experience);
+timeline('#education-list', DATA.education);
+chips('#tool-list', DATA.tools);
+DATA.expertise.forEach(i => {
+  const a = el('article');
+  a.append(el('h3', '', i.title), el('p', '', i.text));
+  $('#expertise-list').append(a);
 });
 
-/* ---------- the chain ---------- */
-const DIFFICULTY = '00';
-const message = $('#message');
-const original = message.textContent;
-const blocks = [...document.querySelectorAll('.block')].map((section, i) => {
-  const head = el('div', 'head');
-  section.prepend(head);
-  const link = el('a');
-  link.href = '#' + section.id;
-  link.title = section.dataset.name;
-  link.setAttribute('aria-label', section.dataset.name);
-  const item = el('li');
-  item.append(link);
-  $('#chain').append(item);
-  // the data that gets hashed: the block's own words
-  const fixed = section.id === 'projects' ? JSON.stringify(DATA.projects) : section.textContent.trim();
-  return { i, section, head, item, data: () => i === 0 ? message.textContent : fixed, nonce: 0, prev: '', hash: '' };
+/* ---------- projects: search and filter ---------- */
+let filter = 'All';
+function showProjects() {
+  const q = $('#search').value.trim().toLowerCase();
+  const list = DATA.projects.filter(p =>
+    (filter === 'All' || p.type === filter) &&
+    [p.name, p.text, ...p.tags].join(' ').toLowerCase().includes(q));
+  $('#project-list').replaceChildren(...list.map(p => {
+    const a = el('article');
+    a.append(el('h3', '', p.name), el('p', '', p.text), el('p', 'muted', p.tags.join(' · ')));
+    const more = el('button', 'more', 'Details');
+    more.type = 'button';
+    more.onclick = () => {
+      const [title, text, tags] = $('#details').querySelectorAll('h2, p');
+      title.textContent = p.name; text.textContent = p.text;
+      tags.textContent = p.type + ' project · ' + p.tags.join(' · ');
+      $('#details').showModal();
+    };
+    a.append(more);
+    if (p.link) {
+      const link = el('a', '', 'View code');
+      link.href = p.link; link.target = '_blank'; link.rel = 'noopener';
+      a.append(link);
+    }
+    return a;
+  }));
+  $('#empty').hidden = list.length > 0;
+}
+['All', ...new Set(DATA.projects.map(p => p.type))].forEach(type => {
+  const b = el('button', type === filter ? 'on' : '', type);
+  b.type = 'button';
+  b.onclick = () => {
+    filter = type;
+    $$('#filters button').forEach(x => x.classList.toggle('on', x === b));
+    showProjects();
+  };
+  $('#filters').append(b);
 });
+$('#search').addEventListener('input', showProjects);
+showProjects();
 
-async function sha256(text) {
-  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
-}
-const digest = b => sha256(`${b.i}|${b.prev}|${b.nonce}|${b.data()}`);
-
-async function mine() {
-  let prev = '0'.repeat(64);
-  for (const b of blocks) {
-    b.prev = prev;
-    b.nonce = 0;
-    while (!(b.hash = await digest(b)).startsWith(DIFFICULTY)) b.nonce++;
-    prev = b.hash;
-  }
-}
-
-let run = 0;
-async function check() {
-  const mine_ = ++run;
-  const hashes = await Promise.all(blocks.map(digest));
-  if (mine_ !== run) return; // a newer edit is already being checked
-  let broken = -1;
-  blocks.forEach((b, i) => {
-    const ok = broken < 0 && hashes[i] === b.hash;
-    if (!ok && broken < 0) broken = i;
-    b.section.classList.toggle('bad', !ok);
-    b.item.classList.toggle('bad', !ok);
-    b.head.replaceChildren(
-      el('span', '', `Block ${i}, nonce ${b.nonce}`),
-      el('span', '', `previous ${b.prev.slice(0, 10)}`),
-      el('b', '', `hash ${hashes[i].slice(0, 10)} ${ok ? 'valid' : 'broken'}`));
+/* ---------- tabs (click, arrow keys, #links) ---------- */
+const tabs = $$('[role=tab]');
+function openTab(id) {
+  if (!tabs.some(t => t.dataset.tab === id)) id = 'welcome';
+  tabs.forEach(t => {
+    const on = t.dataset.tab === id;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
   });
-  $('#state').textContent = broken < 0
-    ? `The chain is valid: ${blocks.length} blocks, each linked to the one before.`
-    : `You changed block ${broken}. ${blocks.length - broken} blocks are now invalid.`;
-  $('#state').classList.toggle('bad', broken >= 0);
-  $('#mine').hidden = broken < 0;
-  $('#undo').hidden = message.textContent === original;
+  const active = $(`[data-tab=${id}]`);
+  $('#tabs').scrollTo({ left: active.offsetLeft - $('#tabs').offsetLeft - 40, behavior: 'smooth' });
+  $$('.panel').forEach(p => p.classList.toggle('active', p.id === id));
 }
+tabs.forEach((t, i) => {
+  t.onclick = () => { history.replaceState(null, '', '#' + t.dataset.tab); openTab(t.dataset.tab); };
+  t.onkeydown = e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    next.focus(); next.click();
+  };
+});
+addEventListener('hashchange', () => openTab(location.hash.slice(1)));
+openTab(location.hash.slice(1));
 
-message.addEventListener('input', check);
-$('#mine').onclick = async () => {
-  $('#mine').disabled = true;
-  $('#state').textContent = 'Mining…';
-  await mine();
-  $('#mine').disabled = false;
-  check();
-};
-$('#undo').onclick = async () => { message.textContent = original; await mine(); check(); };
-
-if (window.crypto && crypto.subtle) mine().then(check);
-else $('#state').textContent = 'Hashing needs a secure (https) page.';
-
-/* ---------- theme (light unless chosen) ---------- */
+/* ---------- theme ---------- */
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -125,35 +122,34 @@ function setTheme(dark) {
   document.body.classList.toggle('dark', dark);
   $('#theme').textContent = dark ? 'Light mode' : 'Dark mode';
 }
-setTheme(store.get('theme') === 'dark');
+const saved = store.get('theme');
+setTheme(saved === 'dark'); // light unless the visitor chose dark
 $('#theme').onclick = () => {
   const dark = !document.body.classList.contains('dark');
   setTheme(dark);
   store.set('theme', dark ? 'dark' : 'light');
 };
 
-/* ---------- public repositories ---------- */
-function showRepos(repos) {
-  $('#repo-status').textContent = repos.length ? '' : 'No public repositories yet.';
-  $('#repos').replaceChildren(...repos.map(r => {
-    const li = el('li'), a = el('a', '', r.name);
-    a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
-    li.append(a);
-    return li;
-  }));
+/* ---------- typing effect ---------- */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let word = 0, n = DATA.typing[0].length, step = -1;
+  (function type() {
+    const text = DATA.typing[word];
+    n += step;
+    $('#typed').textContent = text.slice(0, n);
+    let wait = step > 0 ? 90 : 45;
+    if (n === text.length) { step = -1; wait = 1800; }
+    if (n === 0) { step = 1; word = (word + 1) % DATA.typing.length; }
+    setTimeout(type, wait);
+  })();
 }
-let cached = null;
-try { cached = JSON.parse(store.get('repos')); if (cached) showRepos(cached); } catch (e) { cached = null; }
-fetch('https://api.github.com/users/suraaj-sp/repos?sort=created&per_page=6')
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(repos => { showRepos(repos); store.set('repos', JSON.stringify(repos)); })
-  .catch(() => { if (!cached) $('#repo-status').textContent = 'Could not load repositories. Use the GitHub link under Contact.'; });
 
 /* ---------- contact ---------- */
 $('#copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText($('#email').textContent);
-    $('#status').textContent = 'Email copied.';
+    $('#status').textContent = '';
+    toast('Email copied');
   } catch (e) {
     $('#status').textContent = 'Could not copy. Select the address and copy it.';
   }
@@ -161,7 +157,111 @@ $('#copy').onclick = async () => {
 $('#form').onsubmit = e => {
   e.preventDefault();
   const subject = encodeURIComponent('Portfolio message from ' + $('#name').value);
-  location.href = `mailto:${$('#email').textContent}?subject=${subject}&body=${encodeURIComponent($('#note').value)}`;
+  const body = encodeURIComponent($('#message').value);
+  location.href = `mailto:${$('#email').textContent}?subject=${subject}&body=${body}`;
   $('#status').textContent = 'If your email app did not open, copy the address above.';
 };
+
+/* ---------- extras ---------- */
+// uses photo.jpg in assets/ if you add one
+const photo = new Image();
+photo.onload = () => { $('#avatar').src = photo.src; $('#avatar').alt = 'Suraj S P'; $('#avatar').classList.add('photo'); };
+photo.src = 'assets/photo.jpg';
+
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.width = (max ? scrollY / max * 100 : 0) + '%';
+  $('#top').hidden = scrollY < 300;
+});
+$('#top').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+$('#print').onclick = () => print();
 $('#year').textContent = new Date().getFullYear();
+
+function toast(message) {
+  const t = $('#toast');
+  t.textContent = message;
+  t.classList.add('show');
+  clearTimeout(t.timer);
+  t.timer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+/* ---------- counts, taken from data.js ---------- */
+const toolCount = Object.values(DATA.tools).flat().length;
+[[DATA.projects.length, 'projects', 'projects'], [toolCount, 'tools', 'tools']].forEach(([n, label, tab]) => {
+  const b = el('button');
+  b.type = 'button';
+  b.append(el('strong', '', String(n)), el('span', '', label));
+  b.onclick = () => $(`[data-tab=${tab}]`).click();
+  $('#stats').append(b);
+});
+
+/* ---------- accent colour ---------- */
+const accents = ['amber', 'blue', 'green', 'rose'];
+let accent = accents.indexOf(store.get('accent'));
+if (accent < 0) accent = 0;
+document.body.dataset.accent = accents[accent];
+$('#accent').onclick = () => {
+  accent = (accent + 1) % accents.length;
+  document.body.dataset.accent = accents[accent];
+  store.set('accent', accents[accent]);
+  toast('Colour: ' + accents[accent]);
+};
+
+/* ---------- quick search (Ctrl + K) ---------- */
+const commands = [
+  ...tabs.map(t => ({ name: 'Go to ' + t.textContent, run: () => t.click() })),
+  { name: 'Switch light / dark mode', run: () => $('#theme').click() },
+  { name: 'Change colour', run: () => $('#accent').click() },
+  { name: 'Copy email', run: () => $('#copy').click() }
+];
+function matches() {
+  const q = $('#query').value.trim().toLowerCase();
+  return commands.filter(c => c.name.toLowerCase().includes(q));
+}
+function choose(c) { $('#palette').close(); c.run(); }
+function showResults() {
+  $('#results').replaceChildren(...matches().map(c => {
+    const li = el('li'), b = el('button', '', c.name);
+    b.type = 'button';
+    b.onclick = () => choose(c);
+    li.append(b);
+    return li;
+  }));
+}
+function openPalette() {
+  if ($('#palette').open || $('#details').open) return;
+  $('#query').value = '';
+  showResults();
+  $('#palette').showModal();
+}
+$('#find').onclick = openPalette;
+$('#query').oninput = showResults;
+$('#query').onkeydown = e => {
+  if (e.key === 'Enter' && matches()[0]) { e.preventDefault(); choose(matches()[0]); }
+};
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPalette(); }
+});
+$('#palette').onclick = e => { if (e.target === $('#palette')) $('#palette').close(); };
+
+/* ---------- public repositories from GitHub ---------- */
+function showRepos(repos) {
+  $('#repo-status').textContent = repos.length ? '' : 'No public repositories yet.';
+  $('#repos').replaceChildren(...repos.map(r => {
+    const a = el('article');
+    const link = el('a', '', r.name);
+    link.href = r.html_url; link.target = '_blank'; link.rel = 'noopener';
+    const h = el('h3'); h.append(link);
+    a.append(h, el('p', '', r.description || 'No description.'), el('p', 'muted', r.language || ''));
+    return a;
+  }));
+}
+// show the saved list at once, then replace it with the latest one
+let cached = null;
+try { cached = JSON.parse(store.get('repos')); if (cached) showRepos(cached); } catch (e) { cached = null; }
+fetch('https://api.github.com/users/suraaj-sp/repos?sort=created&per_page=6')
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(repos => { showRepos(repos); store.set('repos', JSON.stringify(repos)); })
+  .catch(() => {
+    if (!cached) $('#repo-status').textContent = 'Could not load repositories. Use the GitHub link under Contact.';
+  });

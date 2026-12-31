@@ -7,7 +7,7 @@ const DATA = {
     { name: 'ExamEase', type: 'Team', tags: ['Java', 'HTML', 'CSS', 'JavaScript'], link: 'https://github.com/suraaj-sp/ExamEase',
       text: 'Smart exam hall allocation and invigilation management system. Team project for NIE Experiential Learning.' },
     { name: 'This portfolio', type: 'Personal', tags: ['HTML', 'CSS', 'JavaScript'], link: '',
-      text: 'A portfolio that works as a tiny blockchain, hashed with SHA-256 in your browser.' }
+      text: 'A tabbed portfolio with dark mode, search and filters, using no framework.' }
   ],
   experience: [
     { title: 'PyChain', sub: 'Personal project · Python blockchain', text: 'Built wallets and transaction signing, a Flask REST API, a browser dashboard, and peer nodes that broadcast blocks and adopt the longest valid chain.' },

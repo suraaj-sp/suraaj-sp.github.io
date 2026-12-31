@@ -4,79 +4,119 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Suraj S P - Portfolio</title>
-  <meta name="claude:search" content="A portfolio built as a small blockchain. Each section is a block with a SHA-256 hash; editing the first one breaks the chain until you mine it again.">
+  <meta name="claude:search" content="A tabbed portfolio styled like a clean notebook page, with projects, skills, education and contact sections. It has a dark mode, project search and filters, and a message form.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Dancing+Script:wght@700&family=Fira+Code:wght@700&display=swap">
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&family=Dancing+Script:wght@700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <nav>
-    <a href="#top" class="me">Suraj S P</a>
-    <ol id="chain" aria-label="Sections"></ol>
-    <button type="button" id="theme">Dark mode</button>
-  </nav>
+  <div class="progress" id="progress"></div>
+  <div class="banner"><img src="assets/banner.svg" alt=""></div>
 
-  <header id="top">
-    <h1>Suraj<br>S P</h1>
-    <div>
-      <p class="lead">I'm a beginner AI/ML aspirant and computer science student in Mysuru. I built a blockchain in Python, so this page is one too.</p>
-      <p>Change any word in the first block and every block after it stops being valid.</p>
-      <p id="state" class="state" role="status">Checking the chain…</p>
-      <p><button type="button" id="mine" hidden>Mine the chain again</button> <button type="button" id="undo" hidden>Undo my edit</button></p>
+  <main class="page">
+    <div class="icon" aria-hidden="true">&lt;/&gt;</div>
+    <div class="titlebar">
+      <h1>Hey, I'm Suraj, welcome to my portfolio!</h1>
+      <div class="actions">
+        <button type="button" id="find" title="Ctrl + K">Search</button>
+        <button type="button" id="accent">Colour</button>
+        <button type="button" id="theme">Dark mode</button>
+        <button type="button" id="print">Print</button>
+      </div>
     </div>
-  </header>
+    <p class="typing">I work on <span id="typed">web development</span></p>
 
-  <main>
-    <section class="block" id="about" data-name="About">
-      <h2>About</h2>
-      <p id="message" contenteditable="true" spellcheck="false" role="textbox" aria-label="Editable introduction">I learn by building things. Right now that means machine learning basics, full stack development and data structures.</p>
-      <p class="hint">This paragraph is editable. Try it.</p>
-      <p class="signature">Suraj</p>
-    </section>
+    <div class="stats" id="stats"></div>
 
-    <section class="block" id="projects" data-name="Projects">
-      <h2>Projects</h2>
-      <div id="project-list"></div>
-      <h3>Latest on GitHub</h3>
-      <p id="repo-status">Loading repositories…</p>
-      <ul id="repos"></ul>
-    </section>
+    <div class="card">
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-tab="welcome">Welcome!</button>
+        <button role="tab" data-tab="projects">Projects</button>
+        <button role="tab" data-tab="experience">Experience</button>
+        <button role="tab" data-tab="expertise">Current Focus</button>
+        <button role="tab" data-tab="education">Education</button>
+        <button role="tab" data-tab="tools">Tools</button>
+        <button role="tab" data-tab="contact">Contact</button>
+      </div>
 
-    <section class="block" id="focus" data-name="Current focus">
-      <h2>Current focus</h2>
-      <dl id="focus-list"></dl>
-    </section>
+      <section id="welcome" class="panel">
+        <div class="split">
+          <div>
+            <p>I'm a 2nd year BE student at The National Institute of Engineering, Mysuru. My interests are AI/ML and web development.</p>
+            <p>I learn best by building things, so this page collects what I've made, what I use and what I'm studying.</p>
+            <p>Have a look around, or <a href="#contact">say hello</a>.</p>
+            <div class="now"><h3>Currently focusing on</h3><ul class="chips"><li>Full stack development</li><li>Core AI/ML</li><li>DSA</li></ul></div>
+            <p>Suraj S P</p>
+            <p class="signature">Suraj</p>
+          </div>
+          <figure class="avatar">
+            <img src="assets/avatar.svg" alt="Illustration of a person" id="avatar">
+            <figcaption><strong>Suraj S P</strong><span>BE student · NIE Mysuru</span></figcaption>
+          </figure>
+        </div>
+      </section>
 
-    <section class="block" id="tools" data-name="Tools">
-      <h2>Tools</h2>
-      <div id="tool-list"></div>
-    </section>
+      <section id="projects" class="panel">
+        <h2>Projects</h2>
+        <div class="controls">
+          <input type="search" id="search" placeholder="Search projects" aria-label="Search projects">
+          <div id="filters"></div>
+        </div>
+        <div class="grid" id="project-list"></div>
+        <p id="empty" hidden>No projects match.</p>
+        <h3 class="gap">Latest on GitHub</h3>
+        <p class="muted" id="repo-status">Loading repositories...</p>
+        <div class="grid" id="repos"></div>
+      </section>
 
-    <section class="block" id="education" data-name="Education">
-      <h2>Education</h2>
-      <dl id="education-list"></dl>
-    </section>
+      <section id="experience" class="panel">
+        <h2>Project experience</h2>
+        <div class="timeline" id="experience-list"></div>
+      </section>
 
-    <section class="block" id="contact" data-name="Contact">
-      <h2>Contact</h2>
-      <p class="email"><span id="email">surajspz2001@gmail.com</span> <button type="button" id="copy">Copy email</button></p>
-      <p class="social">
-        <a href="https://github.com/suraaj-sp" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
-        <a href="https://linkedin.com/in/suraj-s-p-556bb23b7" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
-        <a href="https://x.com/Surajsp01" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> Twitter</a>
-      </p>
-      <form id="form">
-        <label for="name">Your name</label><input id="name" required>
-        <label for="note">Message</label><textarea id="note" rows="4" required></textarea>
-        <button type="submit">Open in email app</button>
-      </form>
-      <p id="status" role="status"></p>
-    </section>
+      <section id="expertise" class="panel">
+        <h2>Current Focus</h2>
+        <div class="grid" id="expertise-list"></div>
+      </section>
+
+      <section id="education" class="panel">
+        <h2>Education</h2>
+        <div class="timeline" id="education-list"></div>
+      </section>
+
+      <section id="tools" class="panel">
+        <h2>Tools</h2>
+        <div id="tool-list"></div>
+      </section>
+
+      <section id="contact" class="panel">
+        <h2>Contact</h2>
+        <p><span id="email">surajspz2001@gmail.com</span> <button type="button" id="copy">Copy email</button></p>
+        <div class="social">
+          <a href="https://github.com/suraaj-sp" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+          <a href="https://linkedin.com/in/suraj-s-p-556bb23b7" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+          <a href="https://x.com/Surajsp01" target="_blank" rel="noopener"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> Twitter</a>
+        </div>
+        <form id="form">
+          <label for="name">Your name</label><input id="name" required>
+          <label for="message">Message</label><textarea id="message" rows="5" required></textarea>
+          <button type="submit">Open in email app</button>
+        </form>
+        <p id="status" role="status"></p>
+      </section>
+    </div>
+    <footer>&copy; <span id="year"></span> Suraj S P</footer>
   </main>
 
-  <footer>&copy; <span id="year"></span> Suraj S P</footer>
+  <button type="button" id="top" aria-label="Back to top" hidden>&uarr;</button>
+  <dialog id="details"><h2></h2><p></p><p class="muted"></p><form method="dialog"><button>Close</button></form></dialog>
+  <dialog id="palette" aria-label="Quick search">
+    <input id="query" placeholder="Jump to a section or action" aria-label="Jump to" autocomplete="off">
+    <ul id="results"></ul>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>
