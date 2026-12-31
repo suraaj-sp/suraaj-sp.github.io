@@ -19,9 +19,9 @@ const DATA = {
     { title: 'DSA', text: 'Practising data structures and algorithms to improve problem solving.' }
   ],
   education: [
-    { title: 'The National Institute of Engineering', sub: 'BE, 2nd year · Mysuru' },
-    { title: 'Learners Pre University', sub: 'Pre-university · Mysuru' },
-    { title: 'Sadvidya High School', sub: 'High school · Mysuru' }
+    { title: 'The National Institute of Engineering', link: 'https://nie.ac.in', sub: 'BE, 2nd year · Mysuru' },
+    { title: 'Learners Pre University', link: 'https://learners.co.in', sub: 'Pre-university · Mysuru' },
+    { title: 'Sadvidya High School', link: 'https://sadvidyamysuru.ac.in', sub: 'High school · Mysuru' }
   ],
   tools: {
     'Languages': ['Python', 'C', 'Java', 'JavaScript', 'SQL'],

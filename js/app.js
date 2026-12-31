@@ -12,6 +12,12 @@ function timeline(target, items) {
   items.forEach(i => {
     const d = el('div', 'entry');
     d.append(el('h3', '', i.title), el('p', 'muted', i.sub));
+    if (i.link) {
+      const site = el('a', 'site', 'Official website');
+      site.href = i.link; site.target = '_blank'; site.rel = 'noopener';
+      site.setAttribute('aria-label', i.title + ' official website');
+      d.append(site);
+    }
     if (i.text) d.append(el('p', '', i.text));
     $(target).append(d);
   });
