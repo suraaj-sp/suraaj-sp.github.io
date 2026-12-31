@@ -130,18 +130,20 @@ $('#theme').onclick = () => {
   store.set('theme', dark ? 'dark' : 'light');
 };
 
-/* ---------- typing effect ---------- */
+/* ---------- rotating focus words ---------- */
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let word = 0, n = DATA.typing[0].length, step = -1;
-  (function type() {
-    const text = DATA.typing[word];
-    n += step;
-    $('#typed').textContent = text.slice(0, n);
-    let wait = step > 0 ? 90 : 45;
-    if (n === text.length) { step = -1; wait = 1800; }
-    if (n === 0) { step = 1; word = (word + 1) % DATA.typing.length; }
-    setTimeout(type, wait);
-  })();
+  let word = 0;
+  setInterval(() => {
+    const t = $('#typed');
+    t.classList.add('out');               // slide the old word up
+    setTimeout(() => {
+      word = (word + 1) % DATA.typing.length;
+      t.textContent = DATA.typing[word];
+      t.classList.replace('out', 'in');   // place the new word below
+      void t.offsetWidth;
+      t.classList.remove('in');           // and slide it into place
+    }, 350);
+  }, 2600);
 }
 
 /* ---------- contact ---------- */

@@ -146,3 +146,16 @@ body { font-size:1.0625rem; }
   .controls input, #query { width:100%; }
   .tabs button { padding:8px 14px; }
 }
+
+/* ---------- type and motion ---------- */
+body, button, input, textarea { font-family:'Inter', system-ui, sans-serif; }
+h1, h2, h3, .stats strong { font-family:'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing:-.015em; }
+h1 { font-weight:800; animation:rise .6s ease both; }
+@keyframes rise { from { opacity:0; transform:translateY(14px); } }
+img.icon { display:block; padding:0; background:none; box-shadow:0 6px 18px rgba(0,0,0,.14); }
+.tabs button i { margin-right:6px; font-size:.85em; }
+.typing { font-weight:500; overflow:hidden; }
+.typing span { font-family:'Plus Jakarta Sans', system-ui, sans-serif; font-weight:700; background:none; border:0; padding:0; border-radius:0; transition:transform .35s ease, opacity .35s ease; }
+.typing span.out { transform:translateY(-80%); opacity:0; }
+.typing span.in { transform:translateY(80%); opacity:0; transition:none; }
+@media (max-width:480px) { .tabs button i { display:none; } }
