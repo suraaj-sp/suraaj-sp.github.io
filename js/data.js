@@ -3,20 +3,20 @@ const DATA = {
   typing: ['web development', 'AI/ML', 'Python projects', 'data analysis'],
   projects: [
     { name: 'PyChain', type: 'Personal', tags: ['Python', 'Flask', 'REST API', 'RSA', 'JavaScript'], link: 'https://github.com/suraaj-sp/PyChain',
-      text: 'A learning blockchain with RSA-signed transactions, proof-of-work mining, a web dashboard and multiple nodes that sync over HTTP.' },
+      text: 'A blockchain built in Python to understand how the technology works. It signs transactions with RSA keys, mines blocks using proof-of-work, and keeps multiple nodes in sync over HTTP, with a web dashboard for everyday use.' },
     { name: 'ExamEase', type: 'Team', tags: ['Java', 'HTML', 'CSS', 'JavaScript'], link: 'https://github.com/suraaj-sp/ExamEase',
-      text: 'Smart exam hall allocation and invigilation management system. Team project for NIE Experiential Learning.' },
+      text: 'A team project that manages exam hall allocation and invigilation. It plans seating by hall capacity, keeps students of the same branch apart, and shares out invigilation duties fairly.' },
     { name: 'This portfolio', type: 'Personal', tags: ['HTML', 'CSS', 'JavaScript'], link: '',
       text: 'A tabbed portfolio with dark mode, search and filters, using no framework.' }
   ],
   experience: [
-    { title: 'PyChain', sub: 'Personal project · Python blockchain', text: 'Built wallets and transaction signing, a Flask REST API, a browser dashboard, and peer nodes that broadcast blocks and adopt the longest valid chain.' },
-    { title: 'ExamEase', sub: 'Team of five, Experiential Learning Phase 1', text: 'Exam hall allocation and invigilation management.' }
+    { title: 'PyChain', sub: 'Personal project · Python blockchain', text: 'Designed and built wallets and transaction signing, a Flask REST API, a browser dashboard, and peer nodes that broadcast blocks and adopt the longest valid chain.' },
+    { title: 'ExamEase', sub: 'Team of five, Experiential Learning Phase 1', text: 'Worked in a team of five on a system for exam hall seating and invigilation duty allocation.' }
   ],
   expertise: [
-    { title: 'Full stack development', text: 'HTML, CSS, JavaScript, FastAPI and Flask.' },
-    { title: 'Core AI/ML', text: 'Python with NumPy, Pandas, Matplotlib and Seaborn.' },
-    { title: 'DSA', text: 'Data structures and algorithms.' }
+    { title: 'Full stack development', text: 'Building complete web applications with HTML, CSS, JavaScript and Python back ends using FastAPI and Flask.' },
+    { title: 'Core AI/ML', text: 'Learning the fundamentals of machine learning, and practising data work with NumPy, Pandas, Matplotlib and Seaborn.' },
+    { title: 'DSA', text: 'Practising data structures and algorithms to improve problem solving.' }
   ],
   education: [
     { title: 'The National Institute of Engineering', sub: 'BE, 2nd year · Mysuru' },
