@@ -1,12 +1,13 @@
 // Edit this file to change what the page shows.
+// A project's "Live demo" button appears once its demo: '' holds a web address.
 const DATA = {
   typing: ['Python modules and projects', 'Artificial Intelligence', 'Machine Learning', 'Web Development', 'Linux', 'Data Science'],
   projects: [
-    { name: 'PyChain', type: 'Personal', tags: ['Python', 'Flask', 'REST API', 'RSA', 'JavaScript'], link: 'https://github.com/suraaj-sp/PyChain',
+    { name: 'PyChain', icon: 'fa-solid fa-cubes', demo: '', type: 'Personal', tags: ['Python', 'Flask', 'REST API', 'RSA', 'JavaScript'], link: 'https://github.com/suraaj-sp/PyChain',
       text: 'A blockchain built in Python to understand how the technology works. It signs transactions with RSA keys, mines blocks using proof-of-work, and keeps multiple nodes in sync over HTTP, with a web dashboard for everyday use.' },
-    { name: 'ExamEase', type: 'Team', tags: ['Java', 'HTML', 'CSS', 'JavaScript'], link: 'https://github.com/suraaj-sp/ExamEase',
+    { name: 'ExamEase', icon: 'fa-solid fa-clipboard-list', demo: '', type: 'Team', tags: ['Java', 'HTML', 'CSS', 'JavaScript'], link: 'https://github.com/suraaj-sp/ExamEase',
       text: 'A team project that manages exam hall allocation and invigilation. It plans seating by hall capacity, keeps students of the same branch apart, and shares out invigilation duties fairly.' },
-    { name: 'This portfolio', type: 'Personal', tags: ['HTML', 'CSS', 'JavaScript'], link: '',
+    { name: 'This portfolio', icon: 'fa-solid fa-globe', demo: 'https://suraaj-sp.github.io/', type: 'Personal', tags: ['HTML', 'CSS', 'JavaScript'], link: 'https://github.com/suraaj-sp/suraaj-sp.github.io',
       text: 'A tabbed portfolio with dark mode, search and filters, using no framework.' }
   ],
   experience: [

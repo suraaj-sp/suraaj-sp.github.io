@@ -54,6 +54,11 @@ DATA.expertise.forEach(i => {
 });
 
 /* ---------- projects: search and filter ---------- */
+function icon(name) {
+  const i = el('i', name);
+  i.setAttribute('aria-hidden', 'true');
+  return i;
+}
 let filter = 'All';
 function showProjects() {
   const q = $('#search').value.trim().toLowerCase();
@@ -62,7 +67,9 @@ function showProjects() {
     [p.name, p.text, ...p.tags].join(' ').toLowerCase().includes(q));
   $('#project-list').replaceChildren(...list.map(p => {
     const a = el('article');
-    a.append(el('h3', '', p.name), el('p', '', p.text), el('p', 'muted', p.tags.join(' · ')));
+    const title = el('h3');
+    title.append(icon(p.icon), p.name);
+    a.append(title, el('p', '', p.text), el('p', 'muted', p.tags.join(' · ')));
     const more = el('button', 'more', 'Details');
     more.type = 'button';
     more.onclick = () => {
@@ -71,12 +78,17 @@ function showProjects() {
       tags.textContent = p.type + ' project · ' + p.tags.join(' · ');
       $('#details').showModal();
     };
-    a.append(more);
-    if (p.link) {
-      const link = el('a', '', 'View code');
-      link.href = p.link; link.target = '_blank'; link.rel = 'noopener';
-      a.append(link);
-    }
+    const links = el('div', 'links');
+    links.append(more);
+    [[p.link, 'fa-brands fa-github', 'Code'], [p.demo, 'fa-solid fa-arrow-up-right-from-square', 'Live demo']].forEach(([url, glyph, label]) => {
+      if (!url) return;
+      const link = el('a');
+      link.href = url; link.target = '_blank'; link.rel = 'noopener';
+      link.setAttribute('aria-label', p.name + ': ' + label);
+      link.append(icon(glyph), label);
+      links.append(link);
+    });
+    a.append(links);
     return a;
   }));
   $('#empty').hidden = list.length > 0;
