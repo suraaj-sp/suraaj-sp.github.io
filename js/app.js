@@ -171,11 +171,6 @@ $('#form').onsubmit = e => {
 };
 
 /* ---------- extras ---------- */
-// uses photo.jpg in assets/ if you add one
-const photo = new Image();
-photo.onload = () => { $('#avatar').src = photo.src; $('#avatar').alt = 'Suraj S P'; $('#avatar').classList.add('photo'); };
-photo.src = 'assets/photo.jpg';
-
 addEventListener('scroll', () => {
   const max = document.documentElement.scrollHeight - innerHeight;
   $('#progress').style.width = (max ? scrollY / max * 100 : 0) + '%';
