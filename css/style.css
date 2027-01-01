@@ -187,3 +187,4 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .noscript { text-align:center; padding:10px; }
 @media (max-width:480px) { .actions { grid-template-columns:repeat(2, 1fr); } }
 @media (max-width:480px) { .typing span { display:block; margin-left:0; } }
+.avatar figcaption { max-width:280px; margin:10px auto 0; text-align:center; } .avatar figcaption span { display:block; margin-top:4px; line-height:1.5; }
