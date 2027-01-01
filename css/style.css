@@ -194,3 +194,5 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .links a { display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border:1px solid var(--line); border-radius:20px; font-size:.9rem; text-decoration:none; color:var(--text); }
 .links a:hover { border-color:var(--accent); }
 .links button { margin:0; }
+.rings { width:1.35em; height:.95em; margin-right:9px; vertical-align:-.08em; fill:none; stroke:var(--accent); stroke-width:2.6; }
+.rings path:nth-of-type(1) { stroke:var(--bg); }

@@ -54,7 +54,19 @@ DATA.expertise.forEach(i => {
 });
 
 /* ---------- projects: search and filter ---------- */
+// two interlocking rings, drawn here because the icon font has none
+const RINGS = '<circle cx="12" cy="12" r="8.5"/><circle cx="22" cy="12" r="8.5"/>' +
+  // put the left ring back on top at the lower crossing, so the rings look linked
+  '<path stroke-width="5.6" d="M18.5 17.46A8.5 8.5 0 0 1 15.18 19.88"/><path d="M19.36 16.25A8.5 8.5 0 0 1 13.48 20.37"/>';
 function icon(name) {
+  if (name === 'rings') {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 34 24');
+    svg.setAttribute('class', 'rings');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML = RINGS;
+    return svg;
+  }
   const i = el('i', name);
   i.setAttribute('aria-hidden', 'true');
   return i;
