@@ -179,3 +179,11 @@ h3 { font-size:1.2rem; }
 img.icon { border-radius:18px; }
 .site { font-family:'Fira Sans', system-ui, sans-serif; font-size:.9rem; color:var(--accent); text-decoration:none; }
 .site:hover { text-decoration:underline; }
+
+/* ---------- résumé, share, accessibility ---------- */
+.cv { display:inline-flex; align-items:center; justify-content:center; padding:7px 16px; border-radius:20px; background:var(--accent); color:var(--bg); font-family:'Fira Sans', system-ui, sans-serif; font-size:.95rem; text-decoration:none; white-space:nowrap; }
+.skip { position:absolute; left:12px; top:-60px; z-index:5; padding:8px 14px; border-radius:8px; background:var(--text); color:var(--bg); }
+.skip:focus { top:12px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.noscript { text-align:center; padding:10px; }
+@media (max-width:480px) { .actions { grid-template-columns:repeat(3, 1fr); } .cv { padding:8px 2px; font-size:.85rem; } }

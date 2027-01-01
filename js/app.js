@@ -183,6 +183,16 @@ addEventListener('scroll', () => {
 });
 $('#top').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
 $('#print').onclick = () => print();
+$('.skip').onclick = e => { e.preventDefault(); $('[role=tab][aria-selected=true]').focus(); };
+$('#share').onclick = async () => {
+  const url = 'https://suraaj-sp.github.io/';
+  try {
+    if (navigator.share) await navigator.share({ title: document.title, url });
+    else { await navigator.clipboard.writeText(url); toast('Link copied'); }
+  } catch (e) {
+    if (e.name !== 'AbortError') toast('Could not share. Copy the address bar link.');
+  }
+};
 $('#year').textContent = new Date().getFullYear();
 
 function toast(message) {
@@ -220,7 +230,9 @@ const commands = [
   ...tabs.map(t => ({ name: 'Go to ' + t.textContent, run: () => t.click() })),
   { name: 'Switch light / dark mode', run: () => $('#theme').click() },
   { name: 'Change colour', run: () => $('#accent').click() },
-  { name: 'Copy email', run: () => $('#copy').click() }
+  { name: 'Copy email', run: () => $('#copy').click() },
+  { name: 'Download résumé', run: () => $('#resume').click() },
+  { name: 'Share this page', run: () => $('#share').click() }
 ];
 function matches() {
   const q = $('#query').value.trim().toLowerCase();

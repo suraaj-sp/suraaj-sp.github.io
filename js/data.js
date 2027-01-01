@@ -20,7 +20,7 @@ const DATA = {
   ],
   education: [
     { title: 'The National Institute of Engineering', link: 'https://nie.ac.in', sub: 'BE, 2nd year · Mysuru' },
-    { title: 'Learners Pre University', link: 'https://learners.co.in', sub: 'Pre-university · Mysuru' },
+    { title: 'Learners Pre University', link: 'https://learnerspuc.com/', sub: 'Pre-university · Mysuru' },
     { title: 'Sadvidya High School', link: 'https://sadvidyamysuru.ac.in', sub: 'High school · Mysuru' }
   ],
   tools: {
