@@ -1,6 +1,6 @@
 // Edit this file to change what the page shows.
 const DATA = {
-  typing: ['web development', 'AI/ML', 'Python projects', 'data analysis'],
+  typing: ['Python modules and projects', 'Artificial Intelligence', 'Machine Learning', 'Web Development', 'Linux', 'Data Science'],
   projects: [
     { name: 'PyChain', type: 'Personal', tags: ['Python', 'Flask', 'REST API', 'RSA', 'JavaScript'], link: 'https://github.com/suraaj-sp/PyChain',
       text: 'A blockchain built in Python to understand how the technology works. It signs transactions with RSA keys, mines blocks using proof-of-work, and keeps multiple nodes in sync over HTTP, with a web dashboard for everyday use.' },

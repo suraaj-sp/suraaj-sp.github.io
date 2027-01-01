@@ -192,8 +192,7 @@ function toast(message) {
 const commands = [
   ...tabs.map(t => ({ name: 'Go to ' + t.textContent, run: () => t.click() })),
   { name: 'Switch light / dark mode', run: () => $('#theme').click() },
-  { name: 'Copy email', run: () => $('#copy').click() },
-  { name: 'Download résumé', run: () => $('#resume').click() }
+  { name: 'Copy email', run: () => $('#copy').click() }
 ];
 function matches() {
   const q = $('#query').value.trim().toLowerCase();
