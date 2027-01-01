@@ -177,17 +177,7 @@ addEventListener('scroll', () => {
   $('#top').hidden = scrollY < 300;
 });
 $('#top').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
-$('#print').onclick = () => print();
 $('.skip').onclick = e => { e.preventDefault(); $('[role=tab][aria-selected=true]').focus(); };
-$('#share').onclick = async () => {
-  const url = 'https://suraaj-sp.github.io/';
-  try {
-    if (navigator.share) await navigator.share({ title: document.title, url });
-    else { await navigator.clipboard.writeText(url); toast('Link copied'); }
-  } catch (e) {
-    if (e.name !== 'AbortError') toast('Could not share. Copy the address bar link.');
-  }
-};
 $('#year').textContent = new Date().getFullYear();
 
 function toast(message) {
@@ -198,36 +188,12 @@ function toast(message) {
   t.timer = setTimeout(() => t.classList.remove('show'), 1800);
 }
 
-/* ---------- counts, taken from data.js ---------- */
-const toolCount = Object.values(DATA.tools).flat().length;
-[[DATA.projects.length, 'projects', 'projects'], [toolCount, 'tools', 'tools']].forEach(([n, label, tab]) => {
-  const b = el('button');
-  b.type = 'button';
-  b.append(el('strong', '', String(n)), el('span', '', label));
-  b.onclick = () => $(`[data-tab=${tab}]`).click();
-  $('#stats').append(b);
-});
-
-/* ---------- accent colour ---------- */
-const accents = ['amber', 'blue', 'green', 'rose'];
-let accent = accents.indexOf(store.get('accent'));
-if (accent < 0) accent = 0;
-document.body.dataset.accent = accents[accent];
-$('#accent').onclick = () => {
-  accent = (accent + 1) % accents.length;
-  document.body.dataset.accent = accents[accent];
-  store.set('accent', accents[accent]);
-  toast('Colour: ' + accents[accent]);
-};
-
 /* ---------- quick search (Ctrl + K) ---------- */
 const commands = [
   ...tabs.map(t => ({ name: 'Go to ' + t.textContent, run: () => t.click() })),
   { name: 'Switch light / dark mode', run: () => $('#theme').click() },
-  { name: 'Change colour', run: () => $('#accent').click() },
   { name: 'Copy email', run: () => $('#copy').click() },
-  { name: 'Download résumé', run: () => $('#resume').click() },
-  { name: 'Share this page', run: () => $('#share').click() }
+  { name: 'Download résumé', run: () => $('#resume').click() }
 ];
 function matches() {
   const q = $('#query').value.trim().toLowerCase();
