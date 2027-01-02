@@ -66,3 +66,32 @@ article p.small { font-size:.95rem; color:var(--fade); }
   h1 { margin-top:28px; }
 }
 @media (min-width:2000px) { html { font-size:21px; } header, main { max-width:1500px; } .photo { width:140px; height:140px; } }
+
+/* ---------- summary, cards and icons ---------- */
+.icon { display:inline-flex; flex:none; }
+.icon svg { width:1em; height:1em; }
+h2 { display:flex; align-items:center; gap:14px; }
+h2 svg { width:.85em; height:.85em; color:var(--muted); }
+h3 { display:flex; align-items:center; gap:12px; }
+h3 .icon { color:var(--muted); }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:36px; }
+.actions .cta { margin-top:0; }
+.cta.solid { background:var(--text); border-color:var(--text); color:var(--bg); }
+.cta.solid:hover { opacity:.85; }
+.round { display:grid; place-items:center; width:46px; height:46px; border:1px solid var(--line); border-radius:50%; }
+.round:hover { background:var(--panel); }
+.facts { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:22px 32px; max-width:44rem; margin-top:52px; padding-top:32px; border-top:1px solid var(--line); list-style:none; }
+.facts li { display:flex; gap:14px; align-items:flex-start; }
+.facts svg { width:1.4rem; height:1.4rem; margin-top:3px; color:var(--muted); }
+.facts strong, .facts span { display:block; font-size:1rem; line-height:1.5; }
+.facts span { color:var(--muted); }
+.points { margin-top:12px; list-style:none; color:var(--muted); }
+.points li { display:flex; gap:10px; align-items:baseline; }
+.points .icon { font-size:.85em; color:var(--text); }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; list-style:none; }
+.chips li { display:flex; align-items:center; gap:8px; padding:2px 14px; border:1px solid var(--line); border-radius:30px; font-size:.95rem; color:var(--muted); }
+.links a { display:inline-flex; align-items:center; gap:5px; }
+.links:not(:empty) { margin-top:14px; }
+.group { max-width:44rem; padding:22px 0; border-top:1px solid var(--line); }
+.mail { display:flex; align-items:center; gap:12px; }
+@media (max-width:600px) { .facts { grid-template-columns:1fr; } }
