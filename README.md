@@ -14,7 +14,7 @@ Open `index.html` in a browser.
 - Your photo: save it as `assets/photo.jpg`
 
 ## Features
-Pages with shareable #links, dark, light and system themes, links menu, copy email, responsive layout.
+Pages with shareable #links, soft fade animations, dark, light and system themes, links menu, copy email, responsive layout.
 
 ## Host free on GitHub Pages
 Push these files to a repository, then Settings > Pages > Deploy from a branch > main.

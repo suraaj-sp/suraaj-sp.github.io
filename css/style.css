@@ -17,7 +17,6 @@ main:focus { outline:0; }
 
 header, main { max-width:1080px; margin:0 auto; padding-left:32px; padding-right:32px; }
 header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding-top:28px; }
-.logo { font:600 2rem/1 'Bricolage', sans-serif; letter-spacing:-.04em; text-decoration:none; }
 nav { position:relative; display:flex; align-items:center; gap:2px; padding:5px 6px; background:var(--panel); border:1px solid var(--line); border-radius:30px; font-size:.95rem; }
 nav > a { padding:4px 12px; border-radius:20px; text-decoration:none; color:var(--muted); }
 nav > a:hover, nav > a[aria-current] { color:var(--text); }
@@ -95,3 +94,29 @@ h3 .icon { color:var(--muted); }
 .group { max-width:44rem; padding:22px 0; border-top:1px solid var(--line); }
 .mail { display:flex; align-items:center; gap:12px; }
 @media (max-width:600px) { .facts { grid-template-columns:1fr; } }
+
+/* ---------- soft fading: the headline's grey fade, and content that fades in ---------- */
+header { justify-content:flex-end; }
+h1, h2 { background:linear-gradient(105deg, var(--text) 20%, var(--fade) 45%, var(--text) 70%, var(--fade)); background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; }
+h2 { width:fit-content; }
+@keyframes fade-up { from { opacity:0; transform:translateY(14px); } }
+@keyframes fade-in { from { opacity:0; } }
+@keyframes sheen { from { background-position:100% 0; } to { background-position:0 0; } }
+@media (prefers-reduced-motion:no-preference) {
+  header { animation:fade-in .6s ease both; }
+  main section > *, #project-list > *, #focus-list > *, #tool-list > *, #education-list > * { animation:fade-up .7s ease both; }
+  /* the list wrappers stay still so that only their items move */
+  main section > div[id] { animation:none; }
+  main section > :nth-child(2), main section div[id] > :nth-child(2) { animation-delay:.1s; }
+  main section > :nth-child(3), main section div[id] > :nth-child(3) { animation-delay:.2s; }
+  main section > :nth-child(4), main section div[id] > :nth-child(4) { animation-delay:.3s; }
+  main section > :nth-child(5), main section div[id] > :nth-child(n+5) { animation-delay:.4s; }
+  main section > :nth-child(n+6) { animation-delay:.5s; }
+  main section > h1, main section > h2 { animation:fade-up .7s ease both, sheen 7s ease-in-out infinite alternate; }
+  main section > h1 { animation-delay:.1s, 0s; }
+  #menu { animation:fade-up .25s ease both; }
+  nav a, .cta, .round, .chips li, .links a { transition:color .25s, background-color .25s, border-color .25s, opacity .25s, transform .25s; }
+  .cta:hover, .round:hover { transform:translateY(-2px); }
+  .cta svg { transition:transform .25s; }
+  .cta:hover svg { transform:translateX(3px); }
+}
