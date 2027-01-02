@@ -18,103 +18,39 @@ const row = (title, ...lines) => {
 };
 
 /* content */
-const icon = name => {
-  const s = el('span', 'icon');
-  s.innerHTML = ICONS[name] || '';   // our own markup from icons.js
-  return s;
-};
-const card = (name, title, ...rest) => {
-  const a = el('article');
-  const h = el('h3');
-  h.append(icon(name), title);
-  a.append(h, ...rest);
-  return a;
-};
-const external = (url, text, label) => {
-  const a = out(url, text);
-  a.append(icon('arrow-up-right'));
-  a.setAttribute('aria-label', label);
-  return a;
-};
-const chips = (list, icons) => {
-  const ul = el('ul', 'chips');
-  list.forEach(x => {
-    const li = el('li', '', x);
-    if (icons && icons[x]) li.prepend(icon(icons[x]));
-    ul.append(li);
-  });
-  return ul;
-};
-const TOOL_ICONS = { Python:'file-py', C:'file-c', Java:'coffee', JavaScript:'file-js', SQL:'database',
-  HTML:'file-html', CSS:'file-css', FastAPI:'lightning', Flask:'flask', NumPy:'grid-four', Pandas:'table',
-  Matplotlib:'chart-line-up', Seaborn:'chart-scatter', Requests:'arrows-left-right', PyCryptodome:'lock-key' };
-
-// each project picks a layout in data.js: 'split', 'tiles' or 'row'
 DATA.projects.forEach(p => {
-  const points = el('ul', 'points');
-  (p.points || []).forEach((x, i) => {
-    const li = el('li');
-    li.append(icon((p.pointIcons || [])[i] || 'check'), el('strong', '', (p.pointTitles || [])[i]), el('span', '', x));
-    points.append(li);
-  });
-  const links = el('p', 'links');
-  [[p.link, 'Code'], [p.demo, 'Live demo']].forEach(([url, label]) => {
-    if (url) links.append(external(url, label, p.name + ': ' + label));
-  });
-  const layout = p.layout || 'row';
-  const a = card(p.icon, p.name);
-  a.className = 'project ' + layout;
-  const title = a.firstChild;
-  const role = el('p', 'small', p.role), text = el('p', '', p.text);
-  if (layout === 'split') {
-    const main = el('div');
-    main.append(title, role, text, chips(p.tags), links);
-    a.append(main, points);
-  } else if (layout === 'tiles') {
-    a.append(title, role, text, el('h4', 'label', 'Key Features'), points, el('h4', 'label', 'Technologies'), chips(p.tags), links);
-  } else {
-    const main = el('div');
-    main.append(title, role, text, chips(p.tags));
-    a.append(main, links);
-  }
+  const a = el('article');
+  a.append(el('h3', '', p.name), el('p', 'small', p.role));
   if (p.image) {
-    const shot = el('img', 'shot');
-    shot.src = p.image; shot.alt = p.name + ' screenshot';
-    a.querySelector('.small').after(shot);
+    const img = el('img', 'shot');
+    img.src = p.image; img.alt = p.name + ' screenshot';
+    a.append(img);
   }
+  a.append(el('p', '', p.text));
+  const points = el('ul', 'points');
+  p.points.forEach(x => points.append(el('li', '', x)));
+  const line = el('p', 'small', p.tags.join(', ') + '. ');
+  line.append(out(p.link, 'Code on GitHub'));
+  if (p.demo) line.append(' ', out(p.demo, 'Live demo'));
+  a.append(points, line);
   $('#project-list').append(a);
 });
-DATA.expertise.forEach(i => $('#focus-list').append(card(i.icon, i.title, el('p', '', i.text))));
+DATA.expertise.forEach(i => {
+  const p = el('p', 'line');
+  p.append(el('strong', '', i.title + ': '), i.text);
+  $('#focus-list').append(p);
+});
 Object.entries(DATA.tools).forEach(([name, list]) => {
-  const g = el('div', 'group');
-  g.append(el('h3', '', name), chips(list, TOOL_ICONS));
-  $('#tool-list').append(g);
+  const p = el('p', 'line');
+  p.append(el('strong', '', name + ': '), list.join(', '));
+  $('#tool-list').append(p);
 });
 DATA.education.forEach(i => {
-  const links = el('p', 'links');
-  links.append(external(i.link, 'Official website', i.title + ' official website'));
-  $('#education-list').append(card(i.icon, i.title, el('p', '', i.sub), links));
+  const a = el('article'), h = el('h3');
+  h.append(out(i.link, i.title));
+  a.append(h, el('p', '', i.sub));
+  $('#education-list').append(a);
 });
-
-/* fade each block in as it comes into view */
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const seen = 'IntersectionObserver' in window && !still && new IntersectionObserver(entries => {
-  entries.filter(e => e.isIntersecting).forEach((e, i) => {
-    e.target.style.setProperty('--delay', i * 0.1 + 's');
-    e.target.classList.replace('wait', 'go');
-    seen.unobserve(e.target);
-  });
-});
-const BLOCKS = ':scope > :not(div):not(ul), :scope > div > *, .facts li';
-function reveal(page) {
-  if (!seen) return;
-  seen.disconnect();
-  page.querySelectorAll(BLOCKS).forEach(b => {
-    b.classList.remove('go');
-    b.classList.add('wait');
-    seen.observe(b);
-  });
-}
 
 /* pages, chosen by the #link */
 function show() {
@@ -127,7 +63,6 @@ function show() {
     else a.removeAttribute('aria-current');
   });
   scrollTo(0, 0);
-  reveal(page);
 }
 addEventListener('hashchange', show);
 show();
