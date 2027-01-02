@@ -49,40 +49,26 @@ const TOOL_ICONS = { Python:'file-py', C:'file-c', Java:'coffee', JavaScript:'fi
   HTML:'file-html', CSS:'file-css', FastAPI:'lightning', Flask:'flask', NumPy:'grid-four', Pandas:'table',
   Matplotlib:'chart-line-up', Seaborn:'chart-scatter', Requests:'arrows-left-right', PyCryptodome:'lock-key' };
 
-// each project picks a layout in data.js: 'split', 'tiles' or 'row'
 DATA.projects.forEach(p => {
   const points = el('ul', 'points');
-  (p.points || []).forEach((x, i) => {
+  p.points.forEach((x, i) => {
     const li = el('li');
-    li.append(icon((p.pointIcons || [])[i] || 'check'), el('strong', '', (p.pointTitles || [])[i]), el('span', '', x));
+    li.append(icon(p.pointIcons[i] || 'check'), el('span', '', x));
     points.append(li);
   });
   const links = el('p', 'links');
-  [[p.link, 'Code'], [p.demo, 'Live demo']].forEach(([url, label]) => {
-    if (url) links.append(external(url, label, p.name + ': ' + label));
+  [[p.demo, 'Live demo'], [p.link, 'Code']].forEach(([url, label]) => {
+    if (!url) return;
+    const l = external(url, label, p.name + ': ' + label);
+    l.className = 'btn ghost';
+    links.append(l);
   });
-  const layout = p.layout || 'row';
-  const a = card(p.icon, p.name);
-  a.className = 'project ' + layout;
-  const title = a.firstChild;
-  const role = el('p', 'small', p.role), text = el('p', '', p.text);
-  if (layout === 'split') {
-    const main = el('div');
-    main.append(title, role, text, chips(p.tags), links);
-    a.append(main, points);
-  } else if (layout === 'tiles') {
-    a.append(title, role, text, el('h4', 'label', 'Key Features'), points, el('h4', 'label', 'Technologies'), chips(p.tags), links);
-  } else {
-    const main = el('div');
-    main.append(title, role, text, chips(p.tags));
-    a.append(main, links);
-  }
-  if (p.image) {
-    const shot = el('img', 'shot');
-    shot.src = p.image; shot.alt = p.name + ' screenshot';
-    a.querySelector('.small').after(shot);
-  }
-  $('#project-list').append(a);
+  const c = card(p.icon, p.name, el('p', 'small', p.role), el('p', '', p.text), points, chips(p.tags), links);
+  c.className = 'project';
+  const shot = el('img');
+  shot.src = p.image; shot.alt = p.name + ' screenshot';
+  c.prepend(shot);
+  $('#project-list').append(c);
 });
 DATA.expertise.forEach(i => $('#focus-list').append(card(i.icon, i.title, el('p', '', i.text))));
 Object.entries(DATA.tools).forEach(([name, list]) => {
@@ -96,80 +82,14 @@ DATA.education.forEach(i => {
   $('#education-list').append(card(i.icon, i.title, el('p', '', i.sub), links));
 });
 
-/* fade each block in as it comes into view */
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const seen = 'IntersectionObserver' in window && !still && new IntersectionObserver(entries => {
-  entries.filter(e => e.isIntersecting).forEach((e, i) => {
-    e.target.style.setProperty('--delay', i * 0.1 + 's');
-    e.target.classList.replace('wait', 'go');
-    seen.unobserve(e.target);
-  });
-});
-const BLOCKS = ':scope > :not(div):not(ul), :scope > div > *, .facts li';
-function reveal(page) {
-  if (!seen) return;
-  seen.disconnect();
-  page.querySelectorAll(BLOCKS).forEach(b => {
-    b.classList.remove('go');
-    b.classList.add('wait');
-    seen.observe(b);
-  });
-}
 
-/* pages, chosen by the #link */
-function show() {
-  const want = location.hash.slice(1);
-  if (want === 'main') return;
-  const page = $$('main section').find(s => s.id === want) || $('#about');
-  $$('main section').forEach(s => { s.hidden = s !== page; });
-  $$('nav > a').forEach(a => {
-    if (a.hash === '#' + page.id) a.setAttribute('aria-current', 'page');
-    else a.removeAttribute('aria-current');
-  });
-  scrollTo(0, 0);
-  reveal(page);
-}
-addEventListener('hashchange', show);
-show();
-
-/* the three-dot menu */
-function menu(open) {
-  $('#menu').hidden = !open;
-  $('#more').setAttribute('aria-expanded', open);
-}
-$('#more').onclick = () => menu($('#menu').hidden);
-addEventListener('click', e => { if (!e.target.closest('#more, #menu')) menu(false); });
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !$('#menu').hidden) { menu(false); $('#more').focus(); }
-});
-
-/* theme: dark unless the visitor picks something else */
-const system = matchMedia('(prefers-color-scheme: dark)');
-let mode = 'dark';
-try { mode = localStorage.getItem('mode') || 'dark'; } catch (e) {}
-function apply() {
-  document.body.classList.toggle('dark', mode === 'dark' || (mode === 'system' && system.matches));
-  $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
-}
-$$('[data-mode]').forEach(b => b.onclick = () => {
-  mode = b.dataset.mode;
-  try { localStorage.setItem('mode', mode); } catch (e) {}
-  apply();
-});
-system.addEventListener('change', apply);
-apply();
-
-/* contact */
-$('#email').href = 'mailto:' + $('#email').textContent.trim();
+const address = $('#email').textContent.trim();
+$('#email').href = $('#mail').href = 'mailto:' + address;
 $('#copy').onclick = async () => {
   try {
-    await navigator.clipboard.writeText($('#email').textContent.trim());
+    await navigator.clipboard.writeText(address);
     $('#status').textContent = 'Email copied';
   } catch (e) {
     $('#status').textContent = 'Could not copy. Select the address and copy it.';
   }
 };
-
-/* pictures cannot be dragged off the page */
-$$('img').forEach(i => { i.draggable = false; });
-addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
