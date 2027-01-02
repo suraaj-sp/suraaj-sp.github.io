@@ -17,7 +17,7 @@ h1{font-size:clamp(3rem,8vw,6rem)}
 h2{font-size:clamp(2.5rem,5.5vw,4.2rem);margin-bottom:40px}
 h3{font-size:1.9rem;display:flex;align-items:center;gap:10px}
 em{color:var(--clay)}
-.wrap,header,section,footer{padding-left:max(20px,calc(50% - 560px));padding-right:max(20px,calc(50% - 560px))}
+.wrap,header,section,footer{padding-left:max(clamp(20px,4vw,56px),calc(50% - 720px));padding-right:max(clamp(20px,4vw,56px),calc(50% - 720px))}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:24px;padding-bottom:24px}
 .brand{display:flex;align-items:center;gap:10px;font:1.6rem Instrument,Georgia,serif}
 .brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:1.3rem}
@@ -68,9 +68,29 @@ footer{margin-top:96px;background:var(--ink);color:var(--cream);display:flex;fle
 .skip:focus{top:12px}
 @media(max-width:700px){.about{grid-template-columns:1fr}.about>img{max-width:260px;margin:auto}nav{order:3;width:100%;gap:18px}section{padding-top:72px}.window{width:75%}.window+.window{margin-left:-50%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.window{transition:none}}
-#focus-list .icon,#tool-list .icon,#education-list h3 .icon{display:none}
+.chips li{display:inline-flex;align-items:center;gap:6px}
 .grid h3{display:block;font-size:1.8rem}
 h1{text-wrap:balance}
 .project{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:14px;align-content:start}
 .points{align-self:start}
 .about>img{object-position:center}
+
+html{scroll-padding-top:90px}
+body{overflow-x:clip}
+header{position:sticky;top:0;z-index:20;background:var(--cream);padding-top:16px;padding-bottom:16px;border-bottom:1px solid rgb(21 19 15/.12)}
+nav a{display:inline-flex;align-items:center;gap:6px}
+.icon{display:inline-flex}
+h2 .icon{color:var(--clay);margin-right:.3em;vertical-align:-.08em}
+h2 .icon svg{width:.8em;height:.8em}
+.grid h3,h3{display:flex;align-items:center;gap:10px}
+#about{padding-top:56px}
+.about{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.fact{display:flex;gap:12px;max-width:52em!important}
+.fact .icon{color:var(--clay);margin-top:.25em}
+footer .links a,footer>p{display:inline-flex;align-items:center;gap:6px}
+.contact{padding-top:64px}
+.band{max-width:560px;margin:auto;padding:28px 20px;border-radius:18px}
+.band h2{font-size:2rem;margin:0}
+.band .links{margin-top:16px}
+#status{min-height:1.4em;margin-top:6px;font-size:.9rem}
+@media(max-width:700px){.about{grid-template-columns:1fr}header{padding-top:10px;padding-bottom:10px}nav{gap:12px;font-size:.85rem}html{scroll-padding-top:130px}}

@@ -73,7 +73,9 @@ DATA.projects.forEach(p => {
 DATA.expertise.forEach(i => $('#focus-list').append(card(i.icon, i.title, el('p', '', i.text))));
 Object.entries(DATA.tools).forEach(([name, list]) => {
   const g = el('div', 'group');
-  g.append(el('h3', '', name), chips(list, TOOL_ICONS));
+  const gh = el('h3');
+  gh.append(icon({ Languages: 'code', Web: 'globe', Data: 'database' }[name] || 'check'), name);
+  g.append(gh, chips(list, TOOL_ICONS));
   $('#tool-list').append(g);
 });
 DATA.education.forEach(i => {
@@ -83,8 +85,8 @@ DATA.education.forEach(i => {
 });
 
 
-const address = $('#email').textContent.trim();
-$('#email').href = $('#mail').href = 'mailto:' + address;
+const address = $('#mail').getAttribute('href').replace('mailto:', '');
+$$('[data-icon]').forEach(s => { s.innerHTML = ICONS[s.dataset.icon] || ''; });
 $('#copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText(address);
