@@ -77,6 +77,11 @@ DATA.projects.forEach(p => {
     main.append(title, role, text, chips(p.tags));
     a.append(main, links);
   }
+  if (p.image) {
+    const shot = el('img', 'shot');
+    shot.src = p.image; shot.alt = p.name + ' screenshot';
+    a.querySelector('.small').after(shot);
+  }
   $('#project-list').append(a);
 });
 DATA.expertise.forEach(i => $('#focus-list').append(card(i.icon, i.title, el('p', '', i.text))));

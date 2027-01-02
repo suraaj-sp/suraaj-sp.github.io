@@ -225,3 +225,13 @@ article p, article p.small, .facts strong, .facts span, .chips li, .links a, .ct
   .facts { grid-column:2; grid-row:1 / span 6; align-self:center; margin:0; padding:0; border:0; gap:16px; }
   .facts li { flex-direction:column; padding:22px; border:1px solid var(--line); border-radius:18px; }
 }
+
+/* ---------- aligned project cards with screenshots ---------- */
+.project.tiles, .project .label { text-align:left; }
+.project h3, .project .chips, .project .links { justify-content:flex-start; }
+.project > p:not(.small):not(.links) { font-size:1.35rem; line-height:1.6; max-width:42em; }
+.shot { display:block; width:100%; height:auto; margin:18px 0; border:1px solid var(--line); border-radius:16px; }
+.tiles .points li { align-items:flex-start; padding:20px; font-size:1rem; }
+.tiles .points strong { font-size:1.1rem; }
+.project .chips li { font-size:1rem; }
+.facts strong, .facts span { font-size:1rem; }
