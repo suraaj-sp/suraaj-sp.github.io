@@ -145,3 +145,28 @@ footer .copy { color:var(--muted); }
 @media (max-width:1080px) { footer { margin:0 32px; } }
 @media (max-width:600px) { footer { flex-direction:column; margin:0 18px; } }
 @media (min-width:2000px) { footer { max-width:1436px; } }
+
+/* ---------- soft, slightly bold icons ---------- */
+svg { stroke:currentColor; stroke-width:6; stroke-linejoin:round; stroke-linecap:round; }
+.tiles .points .icon { font-size:1.5rem; padding:10px; margin-bottom:4px; border-radius:14px; background:var(--line); }
+
+/* ---------- decorated links ---------- */
+.links a { padding:5px 16px; border:1px solid var(--line); border-radius:30px; background:var(--panel); text-decoration:none; font-size:1rem; }
+.links a:hover, .links a:focus-visible { border-color:var(--text); background:var(--text); color:var(--bg); }
+.intro a, .social a, #email, footer a { text-decoration:none; background:linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; padding-bottom:2px; }
+.intro a { background-size:100% 1px; }
+.intro a:hover, .social a:hover, #email:hover { background-size:100% 2px; text-decoration:none; }
+
+/* ---------- animations ---------- */
+@media (prefers-reduced-motion:no-preference) {
+  .intro a, .social a, #email { transition:background-size .3s, color .25s; }
+  .project { transition:transform .3s, border-color .3s, box-shadow .3s; }
+  .project:hover { transform:translateY(-4px); box-shadow:0 14px 32px rgb(0 0 0 / .18); }
+  .tiles .points li { transition:transform .3s, background-color .3s; }
+  .tiles .points li:hover { transform:translateY(-4px); }
+  .tiles .points .icon, .links .icon, .social svg, .round svg, h3 > .icon { transition:transform .35s cubic-bezier(.34,1.56,.64,1); }
+  .tiles .points li:hover .icon { transform:scale(1.15) rotate(-6deg); }
+  .project:hover h3 > .icon { transform:rotate(-10deg) scale(1.15); }
+  .links a:hover .icon { transform:translate(3px,-3px); }
+  .social a:hover svg, .round:hover svg { transform:scale(1.18); }
+}
