@@ -2,7 +2,7 @@
 // A project's "Live demo" link appears once its demo: '' holds a web address.
 const DATA = {
   projects: [
-    { name: 'PyChain', image: 'assets/pychain.jpg', pointTitles: ['Secure Wallets', 'REST API', 'Peer Network'], layout: 'tiles', pointIcons: ['lock-key', 'flask', 'tree-structure'], icon: 'rings', role: 'Personal project',
+    { name: 'PyChain', image: 'assets/pychain.jpg', pointTitles: ['Wallets and Signing', 'REST API', 'Peer Network'], layout: 'tiles', pointIcons: ['lock-key', 'flask', 'tree-structure'], icon: 'rings', role: 'Personal project',
       points: ['Wallets and RSA transaction signing', 'Flask REST API with a browser dashboard', 'Peer nodes that broadcast blocks and adopt the longest valid chain'], demo: '', type: 'Personal', tags: ['Python', 'Flask', 'REST API', 'RSA', 'JavaScript'], link: 'https://github.com/suraaj-sp/PyChain',
       text: 'A proof-of-work blockchain built from the ground up in Python to understand how signed transactions, mining and connected nodes work.' },
     { name: 'ExamEase', image: 'assets/examease.jpg', pointTitles: ['Hall Allocation', 'Seating Rules', 'Invigilation'], layout: 'tiles', pointIcons: ['buildings', 'arrows-left-right', 'check'], icon: 'clipboard-text', role: 'Team of five, Experiential Learning Phase 1',

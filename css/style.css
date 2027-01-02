@@ -147,7 +147,6 @@ footer .copy { color:var(--muted); }
 @media (min-width:2000px) { footer { max-width:1436px; } }
 
 /* ---------- soft, slightly bold icons ---------- */
-svg { stroke:currentColor; stroke-width:6; stroke-linejoin:round; stroke-linecap:round; }
 .tiles .points .icon { font-size:1.5rem; padding:10px; margin-bottom:4px; border-radius:14px; background:var(--line); }
 
 /* ---------- decorated links ---------- */
@@ -251,3 +250,13 @@ body.dark { --body:#d2d2d0; }
   .photo.go { animation:fade-up .7s var(--delay, 0s) ease both, glow 4s ease-in-out 1s infinite; }
 }
 .photo { filter:none; }
+
+/* ---------- about: profile panel and two-tone icons ---------- */
+@media (min-width:900px) {
+  #about:not([hidden]) { grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); column-gap:56px; }
+  .facts { display:block; grid-row:1 / span 6; padding:8px 26px; background:var(--panel); border:1px solid var(--line); border-top:2px solid var(--accent); border-radius:20px; }
+  .facts li { flex-direction:row; align-items:center; gap:18px; padding:22px 0; border:0; border-radius:0; }
+  .facts li + li { border-top:1px solid var(--line); }
+}
+.facts li svg { box-sizing:content-box; flex:none; width:1.6rem; height:1.6rem; margin:0; padding:11px; color:var(--accent); background:rgb(217 173 98 / .1); border:1px solid rgb(217 173 98 / .3); border-radius:14px; }
+.facts li { align-items:center; }
