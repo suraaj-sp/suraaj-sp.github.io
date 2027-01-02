@@ -67,7 +67,9 @@ DATA.projects.forEach(p => {
   c.className = 'project';
   const shot = el('img');
   shot.src = p.image; shot.alt = p.name + ' screenshot';
-  c.prepend(shot);
+  const info = el('div');
+  info.append(...c.childNodes);
+  c.append(shot, info);
   $('#project-list').append(c);
 });
 DATA.expertise.forEach(i => $('#focus-list').append(card(i.icon, i.title, el('p', '', i.text))));
