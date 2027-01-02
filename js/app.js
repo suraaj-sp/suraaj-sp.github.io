@@ -169,3 +169,7 @@ $('#copy').onclick = async () => {
     $('#status').textContent = 'Could not copy. Select the address and copy it.';
   }
 };
+
+/* pictures cannot be dragged off the page */
+$$('img').forEach(i => { i.draggable = false; });
+addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
