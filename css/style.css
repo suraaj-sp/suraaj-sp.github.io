@@ -236,8 +236,10 @@ article p, article p.small, .facts strong, .facts span, .chips li, .links a, .ct
 .project .chips li { font-size:1rem; }
 .facts strong, .facts span { font-size:1rem; }
 
-/* ---------- monogram and quieter intro link ---------- */
-.photo { filter:none; }
-#about h1 { margin-top:24px; }
-#about .intro { max-width:32em; }
-#about .intro a { background:none; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
+/* ---------- calmer, readable text ---------- */
+:root { --body:#3f3f43; }
+body.dark { --body:#d2d2d0; }
+.intro, .project > p:not(.small):not(.links) { color:var(--body); font-size:1.3rem; line-height:1.7; }
+#about .intro { max-width:30em; margin-top:18px; }
+.role { font-size:1.25rem; }
+#about .intro a { color:var(--accent); background:none; font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
