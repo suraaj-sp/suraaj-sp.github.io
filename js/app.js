@@ -53,8 +53,8 @@ const TOOL_ICONS = { Python:'file-py', C:'file-c', Java:'coffee', JavaScript:'fi
 DATA.projects.forEach(p => {
   const points = el('ul', 'points');
   (p.points || []).forEach((x, i) => {
-    const li = el('li', '', x);
-    li.prepend(icon((p.pointIcons || [])[i] || 'check'));
+    const li = el('li');
+    li.append(icon((p.pointIcons || [])[i] || 'check'), el('strong', '', (p.pointTitles || [])[i]), el('span', '', x));
     points.append(li);
   });
   const links = el('p', 'links');
@@ -71,7 +71,7 @@ DATA.projects.forEach(p => {
     main.append(title, role, text, chips(p.tags), links);
     a.append(main, points);
   } else if (layout === 'tiles') {
-    a.append(title, role, text, points, chips(p.tags), links);
+    a.append(title, role, text, el('h4', 'label', 'Key Features'), points, el('h4', 'label', 'Technologies'), chips(p.tags), links);
   } else {
     const main = el('div');
     main.append(title, role, text, chips(p.tags));
