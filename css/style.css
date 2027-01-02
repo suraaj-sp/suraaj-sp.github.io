@@ -261,7 +261,16 @@ body.dark { --body:#d2d2d0; }
 .facts li svg { box-sizing:content-box; flex:none; width:1.6rem; height:1.6rem; margin:0; padding:11px; color:var(--accent); background:rgb(217 173 98 / .1); border:1px solid rgb(217 173 98 / .3); border-radius:14px; }
 .facts li { align-items:center; }
 
-/* ---------- technology logos, on a light tile so dark ones stay visible ---------- */
-.logo-mark { box-sizing:content-box; flex:none; width:1.15em; height:1.15em; padding:3px; object-fit:contain; background:#f6f5f2; border-radius:6px; }
-.group .chips .logo-mark { width:2.1rem; height:2.1rem; padding:9px; border-radius:14px; }
-.logo-mark[src$="/c.svg"] { filter:brightness(.72) saturate(2); }
+/* ---------- premium icon finish: the same icons, set in gold medallions ---------- */
+.group .chips .icon, .facts li svg, .tiles .points .icon, h2 > svg, h3 > .icon, #education-list h3 .icon {
+  display:grid; place-items:center; flex:none; color:#e8c27a; border:1px solid rgb(232 194 122 / .45); border-radius:50%;
+  background:radial-gradient(circle at 30% 25%, #3a3226, #1c1a16 70%);
+  box-shadow:inset 0 1px 0 rgb(255 236 200 / .18), 0 0 0 4px rgb(217 173 98 / .07), 0 6px 14px rgb(0 0 0 / .35); }
+.group .chips .icon { width:3.4rem; height:3.4rem; font-size:1.7rem; }
+.tiles .points .icon { width:3rem; height:3rem; font-size:1.45rem; padding:0; margin-bottom:10px; }
+.facts li svg { box-sizing:border-box; width:3.1rem; height:3.1rem; padding:.75rem; }
+h2 > svg { box-sizing:border-box; width:1.5em; height:1.5em; padding:.35em; }
+h3 > .icon { width:2.5rem; height:2.5rem; }
+#education-list h3 .icon { width:3.4rem; height:3.4rem; }
+body:not(.dark) :is(.group .chips .icon, .facts li svg, .tiles .points .icon, h2 > svg, h3 > .icon, #education-list h3 .icon) {
+  color:#85601c; background:radial-gradient(circle at 30% 25%, #fffdf8, #f1e6cf 75%); box-shadow:0 0 0 4px rgb(133 96 28 / .06), 0 6px 14px rgb(80 60 20 / .14); }
