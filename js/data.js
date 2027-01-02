@@ -11,7 +11,7 @@ const DATA = {
   ],
   expertise: [
     { title: 'Full stack development', icon: 'tree-structure', text: 'Building complete web applications with HTML, CSS, JavaScript and Python back ends using FastAPI and Flask.' },
-    { title: 'Core AI/ML', icon: 'brain', text: 'Learning the fundamentals of machine learning, and practising data work with NumPy, Pandas, Matplotlib and Seaborn.' },
+    { title: 'Core AI/ML', icon: 'brain', text: 'Currently in supervised learning, working through Lasso regression, and practising data work with NumPy, Pandas, Matplotlib and Seaborn.' },
     { title: 'Data structures and algorithms', icon: 'code', text: 'Practising data structures and algorithms to improve problem solving.' }
   ],
   education: [
@@ -22,7 +22,6 @@ const DATA = {
   tools: {
     'Languages': ['Python', 'C', 'Java', 'JavaScript', 'SQL'],
     'Web': ['HTML', 'CSS', 'FastAPI', 'Flask'],
-    'Data': ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn'],
-    'Used in PyChain': ['Requests', 'PyCryptodome']
+    'Data': ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn']
   }
 };
