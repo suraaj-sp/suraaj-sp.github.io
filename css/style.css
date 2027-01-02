@@ -260,3 +260,8 @@ body.dark { --body:#d2d2d0; }
 }
 .facts li svg { box-sizing:content-box; flex:none; width:1.6rem; height:1.6rem; margin:0; padding:11px; color:var(--accent); background:rgb(217 173 98 / .1); border:1px solid rgb(217 173 98 / .3); border-radius:14px; }
 .facts li { align-items:center; }
+
+/* ---------- technology logos, on a light tile so dark ones stay visible ---------- */
+.logo-mark { box-sizing:content-box; flex:none; width:1.15em; height:1.15em; padding:3px; object-fit:contain; background:#f6f5f2; border-radius:6px; }
+.group .chips .logo-mark { width:2.1rem; height:2.1rem; padding:9px; border-radius:14px; }
+.logo-mark[src$="/c.svg"] { filter:brightness(.72) saturate(2); }

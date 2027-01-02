@@ -40,11 +40,18 @@ const chips = (list, icons) => {
   const ul = el('ul', 'chips');
   list.forEach(x => {
     const li = el('li', '', x);
-    if (icons && icons[x]) li.prepend(icon(icons[x]));
+    if (LOGOS[x]) {
+      const img = el('img', 'logo-mark');
+      img.src = 'assets/logos/' + LOGOS[x] + '.svg'; img.alt = '';
+      li.prepend(img);
+    } else if (icons && icons[x]) li.prepend(icon(icons[x]));
     ul.append(li);
   });
   return ul;
 };
+// official technology logos from Devicon (MIT); the rest keep line icons
+const LOGOS = { Python:'python', C:'c', Java:'java', JavaScript:'javascript', HTML:'html5', CSS:'css3',
+  FastAPI:'fastapi', Flask:'flask', NumPy:'numpy', Pandas:'pandas', Matplotlib:'matplotlib' };
 const TOOL_ICONS = { Python:'file-py', C:'file-c', Java:'coffee', JavaScript:'file-js', SQL:'database',
   HTML:'file-html', CSS:'file-css', FastAPI:'lightning', Flask:'flask', NumPy:'grid-four', Pandas:'table',
   Matplotlib:'chart-line-up', Seaborn:'chart-scatter', Requests:'arrows-left-right', PyCryptodome:'lock-key' };
