@@ -235,3 +235,9 @@ article p, article p.small, .facts strong, .facts span, .chips li, .links a, .ct
 .tiles .points strong { font-size:1.1rem; }
 .project .chips li { font-size:1rem; }
 .facts strong, .facts span { font-size:1rem; }
+
+/* ---------- monogram and quieter intro link ---------- */
+.photo { filter:none; }
+#about h1 { margin-top:24px; }
+#about .intro { max-width:32em; }
+#about .intro a { background:none; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:4px; }
