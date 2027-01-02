@@ -184,7 +184,7 @@ $('#copy').onclick = async () => {
     $('#status').textContent = '';
     toast('Email copied');
   } catch (e) {
-    $('#status').textContent = 'Could not copy. Click the address to email me instead.';
+    $('#status').textContent = 'Could not copy. Select the address and copy it.';
   }
 };
 $('#form').onsubmit = e => {
