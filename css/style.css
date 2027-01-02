@@ -196,3 +196,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .links button { margin:0; }
 .rings { width:1.35em; height:.95em; margin-right:9px; vertical-align:-.08em; fill:none; stroke:var(--accent); stroke-width:2.6; }
 .rings path:nth-of-type(1) { stroke:var(--bg); }
+/* ---------- no text selection or image dragging ---------- */
+body { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; cursor:default; }
+img, svg { -webkit-user-drag:none; }
+/* links stay tappable and keep their long-press menu; form fields must stay typable */
+a { -webkit-touch-callout:default; cursor:pointer; }
+button:not(:disabled) { cursor:pointer; }
+input, textarea { -webkit-user-select:text; user-select:text; cursor:text; }

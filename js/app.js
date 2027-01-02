@@ -177,13 +177,14 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 }
 
 /* ---------- contact ---------- */
+$('#email').href = 'mailto:' + $('#email').textContent.trim();
 $('#copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText($('#email').textContent);
     $('#status').textContent = '';
     toast('Email copied');
   } catch (e) {
-    $('#status').textContent = 'Could not copy. Select the address and copy it.';
+    $('#status').textContent = 'Could not copy. Click the address to email me instead.';
   }
 };
 $('#form').onsubmit = e => {
