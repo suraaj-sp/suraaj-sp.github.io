@@ -221,3 +221,19 @@ svg { stroke:currentColor; stroke-width:6; stroke-linejoin:round; stroke-linecap
 #contact .cta { margin-top:14px; }
 #contact #status { margin-top:4px; }
 #contact .social { margin-top:4px; }
+
+/* ---------- formal finish: one accent, calm motion ---------- */
+:root { --accent:#85601c; }
+body.dark { --accent:#d9ad62; }
+h1, h2 { background:none; color:var(--text); }
+h1.go, h2.go { animation:fade-up .6s var(--delay, 0s) ease both; }
+.role { margin-top:8px; color:var(--accent); font-weight:600; font-size:1.1rem; }
+#about .intro { margin-top:16px; }
+h2 svg, h3 .icon, .facts svg, .tiles .points .icon { color:var(--accent); }
+nav > a[aria-current] { background:var(--line); box-shadow:inset 0 -2px var(--accent); }
+.cta.solid { background:var(--accent); border-color:var(--accent); color:var(--bg); }
+.project:hover, .facts li:hover, #education-list article:hover, #focus-list article:hover { border-color:var(--accent); }
+@media (prefers-reduced-motion:no-preference) {
+  .tiles .points li:hover .icon, .project:hover h3 > .icon { transform:scale(1.08); }
+  .tiles .points li:hover { transform:translateY(-2px); }
+}
