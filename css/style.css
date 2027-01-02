@@ -243,3 +243,11 @@ body.dark { --body:#d2d2d0; }
 #about .intro { max-width:30em; margin-top:18px; }
 .role { font-size:1.25rem; }
 #about .intro a { color:var(--accent); background:none; font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px; }
+
+/* ---------- gold ring and soft glow around the photo ---------- */
+.photo { padding:4px; border:2px solid var(--accent); box-shadow:0 0 28px rgb(217 173 98 / .25); }
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes glow { 50% { box-shadow:0 0 44px rgb(217 173 98 / .5); } }
+  .photo.go { animation:fade-up .7s var(--delay, 0s) ease both, glow 4s ease-in-out 1s infinite; }
+}
+.photo { filter:none; }
