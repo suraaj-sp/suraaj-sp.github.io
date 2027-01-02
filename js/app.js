@@ -23,11 +23,21 @@ function timeline(target, items) {
   });
 }
 const ICONS = {
-  Python: 'devicon-python-plain', C: 'devicon-c-plain', Java: 'devicon-java-plain',
-  JavaScript: 'devicon-javascript-plain', HTML: 'devicon-html5-plain', CSS: 'devicon-css3-plain',
-  FastAPI: 'devicon-fastapi-plain', Flask: 'devicon-flask-original', NumPy: 'devicon-numpy-plain', Pandas: 'devicon-pandas-plain',
-  Matplotlib: 'devicon-matplotlib-plain', SQL: 'fa-solid fa-database', Seaborn: 'fa-solid fa-chart-line',
-  Requests: 'fa-solid fa-globe', PyCryptodome: 'fa-solid fa-lock'
+  Python: 'fa-solid fa-py',
+  C: 'fa-solid fa-c',
+  Java: 'fa-solid fa-java',
+  JavaScript: 'fa-solid fa-js',
+  HTML: 'fa-solid fa-html',
+  CSS: 'fa-solid fa-css',
+  FastAPI: 'fa-solid fa-bolt',
+  Flask: 'fa-solid fa-flask',
+  NumPy: 'fa-solid fa-grid',
+  Pandas: 'fa-solid fa-table',
+  Matplotlib: 'fa-solid fa-chart-line',
+  SQL: 'fa-solid fa-database',
+  Seaborn: 'fa-solid fa-scatter',
+  Requests: 'fa-solid fa-requests',
+  PyCryptodome: 'fa-solid fa-lock',
 };
 function chips(target, groups) {
   Object.entries(groups).forEach(([name, list]) => {
@@ -57,7 +67,7 @@ DATA.expertise.forEach(i => {
 // two interlocking rings, drawn here because the icon font has none
 const RINGS = '<circle cx="12" cy="12" r="8.5"/><circle cx="22" cy="12" r="8.5"/>' +
   // put the left ring back on top at the lower crossing, so the rings look linked
-  '<path stroke-width="5.6" d="M18.5 17.46A8.5 8.5 0 0 1 15.18 19.88"/><path d="M19.36 16.25A8.5 8.5 0 0 1 13.48 20.37"/>';
+  '<path stroke-width="4" d="M18.5 17.46A8.5 8.5 0 0 1 15.18 19.88"/><path d="M19.36 16.25A8.5 8.5 0 0 1 13.48 20.37"/>';
 function icon(name) {
   if (name === 'rings') {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');

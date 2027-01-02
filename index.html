@@ -15,8 +15,6 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Suraj S P","url":"https://suraaj-sp.github.io/","affiliation":"The National Institute of Engineering, Mysuru","sameAs":["https://github.com/suraaj-sp","https://linkedin.com/in/suraj-s-p-556bb23b7","https://x.com/Surajsp01"]}</script>
   <meta name="claude:search" content="A tabbed portfolio styled like a clean notebook page, with projects, skills, education and contact sections. It has a dark mode, project search and filters, and a message form.">
   <link rel="icon" href="assets/favicon.svg">
-  
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/icons.css">
 </head>
@@ -64,7 +62,7 @@
       </section>
 
       <section id="projects" class="panel">
-        <h2>Projects</h2>
+        <h2><i class="fa-solid fa-diagram-project" aria-hidden="true"></i>Projects</h2>
         <div class="controls">
           <input type="search" id="search" placeholder="Search projects" aria-label="Search projects">
           <div id="filters"></div>
@@ -77,27 +75,27 @@
       </section>
 
       <section id="experience" class="panel">
-        <h2>Project experience</h2>
+        <h2><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Project experience</h2>
         <div class="timeline" id="experience-list"></div>
       </section>
 
       <section id="expertise" class="panel">
-        <h2>Current Focus</h2>
+        <h2><i class="fa-solid fa-bullseye" aria-hidden="true"></i>Current Focus</h2>
         <div class="grid" id="expertise-list"></div>
       </section>
 
       <section id="education" class="panel">
-        <h2>Education</h2>
+        <h2><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Education</h2>
         <div class="timeline" id="education-list"></div>
       </section>
 
       <section id="tools" class="panel">
-        <h2>Tools</h2>
+        <h2><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>Tools</h2>
         <div id="tool-list"></div>
       </section>
 
       <section id="contact" class="panel">
-        <h2>Contact</h2>
+        <h2><i class="fa-solid fa-envelope" aria-hidden="true"></i>Contact</h2>
         <p><a id="email">surajspz2001@gmail.com</a> <button type="button" id="copy">Copy email</button></p>
         <div class="social">
           <a href="https://github.com/suraaj-sp" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
@@ -115,7 +113,7 @@
     <footer>&copy; <span id="year"></span> Suraj S P</footer>
   </main>
 
-  <button type="button" id="top" aria-label="Back to top" hidden>&uarr;</button>
+  <button type="button" id="top" aria-label="Back to top" hidden></button>
   <dialog id="details"><h2></h2><p></p><p class="muted"></p><form method="dialog"><button>Close</button></form></dialog>
   <dialog id="palette" aria-label="Quick search">
     <input id="query" placeholder="Jump to a section or action" aria-label="Jump to" autocomplete="off">
