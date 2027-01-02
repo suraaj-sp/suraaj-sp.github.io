@@ -1,58 +1,76 @@
-@font-face{font-family:Bricolage;src:url(../assets/fonts/bricolage-grotesque-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:Source;src:url(../assets/fonts/source-sans-3-latin-400-normal.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Source;src:url(../assets/fonts/source-sans-3-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Instrument;src:url(../assets/fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Instrument;font-style:italic;src:url(../assets/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Geist;src:url(../assets/fonts/geist-sans-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Geist;font-weight:600;src:url(../assets/fonts/geist-sans-latin-600-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:DMMono;src:url(../assets/fonts/dm-mono-latin-400-normal.woff2) format('woff2');font-display:swap}
 /* Icons: Phosphor Icons, MIT licence, see assets/LICENSE-phosphor.txt */
-:root{--bg:#fff;--soft:#eef2fb;--ink:#101a33;--blue:#2546d0;--grey:#53607a;--line:#d8deeb}
+:root{--cream:#f4f0e8;--sand:#eae3d6;--ink:#15130f;--clay:#c4532f;--stone:#6b6459}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:1.15rem/1.65 Source,system-ui,sans-serif}
-a{color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{background:var(--cream);color:var(--ink);font:1.0625rem/1.6 Geist,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-svg{width:1em;height:1em;flex:none}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-h1,h2,h3{font-family:Bricolage,system-ui,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.03em}
+svg{width:1.1em;height:1.1em;flex:none}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+h1,h2,h3{font-family:Instrument,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
 h1{font-size:clamp(3rem,8vw,6rem)}
-h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:36px}
-h3{font-size:1.6rem}
-header,section,footer{padding-left:max(20px,calc(50% - 570px));padding-right:max(20px,calc(50% - 570px))}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-header>a{font:600 1.3rem Bricolage,system-ui,sans-serif;text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:24px}
-nav a{text-decoration:none;color:var(--grey)}
-nav a:hover{color:var(--blue)}
-section{padding-top:88px}
-.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:center}
-.hero p{font-size:1.35rem;color:var(--grey);max-width:32em;margin-top:20px}
-.hero img{width:100%;max-width:340px;justify-self:end;border-radius:24px;background:var(--soft)}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border:2px solid var(--blue);border-radius:10px;background:var(--blue);color:#fff;font:600 1rem Source,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.btn.ghost{background:none;color:var(--blue)}
-.btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
-.project{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:64px}
-.project img{order:0;width:100%;border-radius:16px;border:1px solid var(--line)}
-.project:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
-.project:nth-child(even) img{order:1}
-.small{color:var(--blue);font-weight:600;font-size:1rem}
-.project p{margin-top:8px}
-.points{list-style:none;margin-top:16px}
-.points li{display:flex;gap:10px;align-items:baseline}
-.points .icon{color:var(--blue)}
-h3 .icon{display:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:16px}
-.chips li{background:var(--soft);padding:2px 12px;border-radius:8px;font-size:.95rem}
-.chips .icon{display:none}
-#focus-list article,#tool-list .group,#education-list article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
-#tool-list .chips{margin-top:0}
-article>p{color:var(--grey)}
-#education-list article{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;align-items:center}
-#education-list .links{margin:0}
-#contact{margin-top:96px;padding-bottom:88px;background:var(--soft)}
-#contact h2{margin-bottom:12px}
-#email{font-size:clamp(1.3rem,4vw,2.2rem);font-weight:600;color:var(--blue);overflow-wrap:anywhere}
-#status{min-height:1.6em;margin-top:8px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:28px;font-size:1rem;color:var(--grey)}
-footer .links{margin:0}
-.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:#fff;padding:8px 14px}
+h2{font-size:clamp(2.5rem,5.5vw,4.2rem);margin-bottom:40px}
+h3{font-size:1.9rem;display:flex;align-items:center;gap:10px}
+em{color:var(--clay)}
+.wrap,header,section,footer{padding-left:max(20px,calc(50% - 560px));padding-right:max(20px,calc(50% - 560px))}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:24px;padding-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font:1.6rem Instrument,Georgia,serif}
+.brand i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--cream);font-size:1.3rem}
+nav{display:flex;flex-wrap:wrap;gap:28px;font-size:.95rem}
+nav a:hover{color:var(--clay)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border:1px solid var(--ink);border-radius:40px;background:var(--ink);color:var(--cream);font:600 .95rem Geist,system-ui,sans-serif;cursor:pointer}
+.btn:hover{background:var(--clay);border-color:var(--clay)}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.ghost:hover{color:var(--cream);background:var(--ink);border-color:var(--ink)}
+section{padding-top:96px;padding-bottom:24px}
+.hero{text-align:center;padding-top:56px}
+.eyebrow{display:flex;justify-content:center;align-items:center;gap:12px;color:var(--clay);font:.8rem DMMono,monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
+.eyebrow::before,.eyebrow::after{content:'';width:32px;height:1px;background:currentColor}
+.hero p.lead{max-width:34em;margin:24px auto 32px;color:var(--stone);font-size:1.15rem}
+.fan{display:flex;justify-content:center;align-items:center;margin-top:64px}
+.window{width:min(520px,62%);background:var(--sand);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgb(21 19 15/.2);transition:transform .35s}
+.window::before{content:'●  ●  ●';display:block;white-space:pre;padding:4px 14px;font-size:.7rem;color:var(--stone)}
+.window img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.window+.window{margin-left:-12%;transform:translateY(28px)}
+.window:hover{transform:translateY(-8px);position:relative;z-index:2}
+#project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:28px}
+.project{background:var(--sand);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.project img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:12px;border:10px solid var(--ink)}
+.small{font:.8rem DMMono,monospace;color:var(--stone)}
+.points{list-style:none}
+.points li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgb(21 19 15/.2)}
+.points .icon,h3 .icon{display:inline-flex;color:var(--clay)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.chips li{padding:3px 14px;border:1px solid rgb(21 19 15/.25);border-radius:30px;font-size:.85rem}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:40px 28px}
+.grid article{border-top:1px solid var(--ink);padding-top:18px}
+.grid article p{color:var(--stone);margin-top:10px;font-size:.95rem}
+.grid .chips,.grid .links{margin-top:14px}
+#tool-list{margin-top:48px}
+.about{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:56px;align-items:center}
+.about>img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:200px 200px 20px 20px;background:var(--sand)}
+.about h2{margin-bottom:20px}
+.about p{max-width:38em;margin-bottom:14px;color:var(--stone)}
+.contact{padding-top:96px;padding-bottom:0}
+.band{background:var(--clay);color:var(--cream);border-radius:24px;padding:56px 24px;text-align:center}
+.band h2{margin-bottom:12px}
+.band .links{justify-content:center;margin-top:24px}
+.band .btn.ghost{color:var(--cream);border-color:var(--cream)}
+#status{min-height:1.6em;margin-top:12px}
+footer{margin-top:96px;background:var(--ink);color:var(--cream);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:40px;padding-bottom:40px;font-size:.9rem}
+.skip{position:absolute;left:12px;top:-80px;padding:8px 14px;background:var(--ink);color:var(--cream)}
 .skip:focus{top:12px}
-@media(max-width:760px){.hero,.project,.project:nth-child(even),#focus-list article,#tool-list .group,#education-list article{grid-template-columns:minmax(0,1fr)}.project:nth-child(even) img{order:0}.hero img{justify-self:start;max-width:220px;order:-1}section{padding-top:56px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:700px){.about{grid-template-columns:1fr}.about>img{max-width:260px;margin:auto}nav{order:3;width:100%;gap:18px}section{padding-top:72px}.window{width:75%}.window+.window{margin-left:-50%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.window{transition:none}}
+#focus-list .icon,#tool-list .icon,#education-list h3 .icon{display:none}
+.grid h3{display:block;font-size:1.8rem}
+h1{text-wrap:balance}
+.project{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:14px;align-content:start}
+.points{align-self:start}
+.about>img{object-position:center}
