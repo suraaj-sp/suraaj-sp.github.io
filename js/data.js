@@ -2,13 +2,14 @@
 // A project's "Live demo" link appears once its demo: '' holds a web address.
 const DATA = {
   projects: [
-    { name: 'PyChain', layout: 'split', icon: 'rings', role: 'Personal project',
+    { name: 'PyChain', layout: 'tiles', pointIcons: ['lock-key', 'flask', 'tree-structure'], icon: 'rings', role: 'Personal project',
       points: ['Wallets and RSA transaction signing', 'Flask REST API with a browser dashboard', 'Peer nodes that broadcast blocks and adopt the longest valid chain'], demo: '', type: 'Personal', tags: ['Python', 'Flask', 'REST API', 'RSA', 'JavaScript'], link: 'https://github.com/suraaj-sp/PyChain',
       text: 'A proof-of-work blockchain built from the ground up in Python to understand how signed transactions, mining and connected nodes work.' },
     { name: 'ExamEase', layout: 'tiles', pointIcons: ['buildings', 'arrows-left-right', 'check'], icon: 'clipboard-text', role: 'Team of five, Experiential Learning Phase 1',
       points: ['Seating planned by hall capacity', 'Students of the same branch kept apart', 'Invigilation duties shared out fairly'], demo: '', type: 'Team', tags: ['Java', 'HTML', 'CSS', 'JavaScript'], link: 'https://github.com/suraaj-sp/ExamEase',
       text: 'A system that manages exam hall allocation and invigilation duties.' },
-    { name: 'This portfolio', layout: 'row', icon: 'globe', role: 'Personal project', demo: 'https://suraaj-sp.github.io/', type: 'Personal', tags: ['HTML', 'CSS', 'JavaScript'], link: 'https://github.com/suraaj-sp/suraaj-sp.github.io',
+    { name: 'This portfolio', layout: 'tiles', pointIcons: ['check', 'arrows-left-right', 'code'], icon: 'globe', role: 'Personal project',
+      points: ['Dark, light and system themes', 'Pages with shareable links', 'No framework or build step'], demo: 'https://suraaj-sp.github.io/', type: 'Personal', tags: ['HTML', 'CSS', 'JavaScript'], link: 'https://github.com/suraaj-sp/suraaj-sp.github.io',
       text: 'This website: a minimal portfolio with dark and light themes, using no framework.' }
   ],
   expertise: [
