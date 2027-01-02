@@ -104,19 +104,37 @@ h2 { width:fit-content; }
 @keyframes sheen { from { background-position:100% 0; } to { background-position:0 0; } }
 @media (prefers-reduced-motion:no-preference) {
   header { animation:fade-in .6s ease both; }
-  main section > *, #project-list > *, #focus-list > *, #tool-list > *, #education-list > * { animation:fade-up .7s ease both; }
-  /* the list wrappers stay still so that only their items move */
-  main section > div[id] { animation:none; }
-  main section > :nth-child(2), main section div[id] > :nth-child(2) { animation-delay:.1s; }
-  main section > :nth-child(3), main section div[id] > :nth-child(3) { animation-delay:.2s; }
-  main section > :nth-child(4), main section div[id] > :nth-child(4) { animation-delay:.3s; }
-  main section > :nth-child(5), main section div[id] > :nth-child(n+5) { animation-delay:.4s; }
-  main section > :nth-child(n+6) { animation-delay:.5s; }
-  main section > h1, main section > h2 { animation:fade-up .7s ease both, sheen 7s ease-in-out infinite alternate; }
-  main section > h1 { animation-delay:.1s, 0s; }
+  .wait { opacity:0; }
+  .go { animation:fade-up .7s var(--delay, 0s) ease both; }
+  h1.go, h2.go { animation:fade-up .7s var(--delay, 0s) ease both, sheen 7s ease-in-out infinite alternate; }
+  article, .group { transition:border-color .25s, background-color .25s; }
   #menu { animation:fade-up .25s ease both; }
   nav a, .cta, .round, .chips li, .links a { transition:color .25s, background-color .25s, border-color .25s, opacity .25s, transform .25s; }
   .cta:hover, .round:hover { transform:translateY(-2px); }
   .cta svg { transition:transform .25s; }
   .cta:hover svg { transform:translateX(3px); }
+}
+
+/* ---------- project layouts: one shape for each ---------- */
+#project-list { display:grid; gap:20px; }
+.project { max-width:none; padding:28px; border:1px solid var(--line); border-radius:22px; }
+.project:hover { border-color:var(--fade); }
+.project .points { margin-top:16px; }
+.split { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:32px; align-items:center; }
+.split .points { margin:0; padding:8px 22px; background:var(--panel); border-radius:16px; }
+.split .points li { padding:16px 0; }
+.split .points li + li { border-top:1px solid var(--line); }
+.tiles { text-align:center; }
+.tiles h3 { justify-content:center; }
+.tiles .points { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin-top:22px; }
+.tiles .points li { flex-direction:column; align-items:center; padding:20px 14px; background:var(--panel); border-radius:16px; }
+.tiles .points .icon { font-size:1.6rem; }
+.tiles .chips, .tiles .links { justify-content:center; }
+.row { display:flex; justify-content:space-between; align-items:center; gap:28px; border-style:dashed; }
+.row .links { margin:0; flex:none; }
+@media (max-width:700px) {
+  .split, .tiles .points { grid-template-columns:1fr; }
+  .split { gap:20px; }
+  .row { flex-direction:column; align-items:flex-start; gap:16px; }
+  .project { padding:20px; }
 }
